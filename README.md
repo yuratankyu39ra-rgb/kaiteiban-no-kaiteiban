@@ -1,1 +1,0 @@
-# kaiteiban-no-kaiteiban
