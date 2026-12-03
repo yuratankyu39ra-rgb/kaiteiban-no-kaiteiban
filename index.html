@@ -891,7 +891,7 @@
         <h3 style="font-size: 17px;">新しい桜を投稿</h3>
         <input type="text" id="post-user" class="form-input" placeholder="ニックネーム（例: mori_sakura）">
         <select id="post-variety" class="form-select">
-          <option value="オニウシキヨタカ">品種: オニウシキヨタカ</option>
+          <option value="モリコマチ">品種: モリコマチ</option>
           <option value="ソメイヨシノ">品種: ソメイヨシノ</option>
           <option value="アオバザクラ">品種: アオバザクラ</option>
           <option value="ホリイザクラ">品種: ホリイザクラ</option>
@@ -911,7 +911,7 @@
           </div>
           <img src="https://placehold.co/400x260/ffb7c5/4a2e1b?text=Oniushi+Kiyotaka" alt="桜の写真" class="sns-img">
           <div class="sns-body">
-            <div class="variety-tag">品種: オニウシキヨタカ</div>
+            <div class="variety-tag">品種: モリコマチ</div>
             <p class="speakable" style="font-size: 14px;">オニウシ公園で見つけました！満開でとっても綺麗です🌸 #森町 #固有種</p>
           </div>
         </article>
@@ -942,7 +942,7 @@
       <div class="stamp-board">
         <div class="stamp-grid" id="stamp-grid">
           <div class="stamp-slot" data-stamp="0" onclick="toggleStamp(0)">
-            <div class="stamp-name">オニウシキヨタカ</div>
+            <div class="stamp-name">モリコマチ</div>
             <div class="stamp-circle-done">
               <i class="fa-solid fa-certificate" style="font-size: 46px;"></i>
               <span>済</span>
@@ -1380,7 +1380,7 @@
 
       const treeData = {
         oniushi: {
-          name: 'オニウシキヨタカ（オニウシ公園）',
+          name: 'モリコマチ（オニウシ公園）',
           desc: '森町固有の貴重な桜です。花びらがやや大きく、上品な淡紅色をしています。'
         },
         aoba: {
@@ -1477,7 +1477,7 @@
       } else if (className.includes("オオシマザクラ")) {
         return "【観察ポイント：オオシマザクラ】\n・花と同時に緑色の若葉（桜餅の葉に使われる香り高い葉）が開くことが多いです。\n・花びらは純白に近く、ソメイヨシノより大きくしっかりしています。\n・がく筒に毛がなくツルツルしている点で見分けられます。";
       } else if (className.includes("オニウシ")) {
-        return "【観察ポイント：オニウシキヨタカ（森町固有種）】\n・オニウシ公園を中心に植栽されている森町ならではの貴重な桜です。\n・花びらの枚数や重なり方、花柄の長さをじっくり観察してみましょう。";
+        return "【観察ポイント：モリコマチ（森町固有種）】\n・オニウシ公園を中心に植栽されている森町ならではの貴重な桜です。\n・花びらの枚数や重なり方、花柄の長さをじっくり観察してみましょう。";
       } else if (className.includes("アオバ")) {
         return "【観察ポイント：アオバザクラ（森町固有種）】\n・青葉ヶ丘公園にちなんで名付けられた森町の固有種です。\n・花びらの色合いや咲き方を他の桜と見比べてみましょう。";
       } else if (className.includes("ホリイ")) {
@@ -1662,7 +1662,7 @@
         text.textContent = '・青葉ヶ丘公園 中央の桜並木トンネル：見上げると空一面がピンク色に染まります。\n・オニウシ公園 展望エリア：駒ヶ岳を背景に桜を撮影できる絶好のポイントです。';
       } else {
         title.innerHTML = '<i class="fa-solid fa-tree" style="color: var(--uguisu);"></i> 森町の固有種分布';
-        text.textContent = '・オニウシキヨタカ：オニウシ公園を中心に植栽されています。\n・アオバザクラ / ホリイザクラ / コマミザクラ：青葉ヶ丘公園内の案内板付近で観察できます。';
+        text.textContent = '・モリコマチ：オニウシ公園を中心に植栽されています。\n・アオバザクラ / ホリイザクラ / コマミザクラ：青葉ヶ丘公園内の案内板付近で観察できます。';
       }
       if (isTTSEnabled) speakText(text.textContent);
     }
