@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>森町 お花見ナビ - わが街のさくらガイド & さくらレンズ</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome (Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- TensorFlow.js & Teachable Machine -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+  <style>
+    :root {
+      --sakura: #ffb7c5;
+      --sakura-dark: #e093a3;
+      --sakura-light: #fff0f4;
+      --uguisu: #838b20;
+      --sakura-green: #8C9E5E;
+      --uguisu-shadow: #6b7a48;
+      --choco: #4a2e1b;
+      --choco-button: #6E4A35;
+      --choco-shadow: #4d3324;
+      --bg: #fdfbfb;
+      --header-height: 68px;
+      --tab-height: 76px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #f3eff0;
+      color: var(--choco);
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body { overflow-x: hidden; }
+
+    /* アプリ全体枠 */
+    .app-shell {
+      max-width: 448px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      box-shadow: 0 0 24px rgba(74, 46, 27, 0.08);
+    }
+
+    /* ヘッダー */
+    header {
+      height: var(--header-height);
+      position: fixed;
+      top: 0;
+      left: 50%;
+      z-index: 100;
+      width: min(448px, 100%);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: rgba(253, 251, 251, 0.96);
+      border-bottom: 1px solid rgba(74, 46, 27, 0.12);
+      box-shadow: 0 2px 8px rgba(74, 46, 27, 0.06);
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: "Kaisei Decol", serif;
+      font-size: 20px;
+      line-height: 1.2;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settings-btn {
+      min-height: 40px;
+      border: 2px solid var(--choco);
+      border-radius: 9999px;
+      background: #fff;
+      color: var(--choco);
+      padding: 6px 14px;
+      font: 700 14px "Zen Maru Gothic", sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ページ共通 */
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: calc(var(--header-height) + 16px) 16px calc(var(--tab-height) + 28px);
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title {
+      font-family: "Kaisei Decol", serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      margin: 4px 0 14px;
+    }
+
+    /* カード */
+    .card {
+      margin-bottom: 16px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid rgba(74, 46, 27, 0.12);
+      border-radius: 16px;
+      box-shadow: 0 3px 10px rgba(74, 46, 27, 0.08);
+    }
+
+    .card-sakura { background: var(--sakura); border: 2px solid var(--sakura-dark); }
+    .card-sakura-outline { background: #fff; border: 2px solid var(--sakura); }
+    .card-green { background: #fff; border: 2px solid var(--sakura-green); }
+    .card-pink-soft { background: var(--sakura-light); border: 2px solid var(--sakura); }
+
+    .card h2, .card h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      font-family: "Kaisei Decol", serif;
+      font-size: 18px;
+    }
+
+    .card p { margin: 0; white-space: pre-line; font-size: 15px; }
+
+    /* ぷっくりボタン */
+    .pukkuri-btn {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 9999px;
+      background: var(--sakura);
+      color: var(--choco);
+      box-shadow: 0 4px 0 var(--sakura-dark), 0 5px 5px rgba(74, 46, 27, 0.15);
+      font: 700 15px "Zen Maru Gothic", sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+    }
+
+    .pukkuri-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 var(--sakura-dark), 0 1px 2px rgba(74, 46, 27, 0.15);
+    }
+
+    .pukkuri-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: 0 2px 0 rgba(74, 46, 27, 0.2);
+    }
+
+    .btn-choco {
+      background: var(--choco-button);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--choco-shadow), 0 5px 5px rgba(74, 46, 27, 0.15);
+    }
+    .btn-choco:active:not(:disabled) { box-shadow: 0 0 0 var(--choco-shadow); }
+
+    .btn-uguisu {
+      background: var(--sakura-green);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--uguisu-shadow), 0 5px 5px rgba(74, 46, 27, 0.15);
+    }
+    .btn-uguisu:active:not(:disabled) { box-shadow: 0 0 0 var(--uguisu-shadow); }
+
+    .btn-blue {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 4px 0 #1e3a8a, 0 5px 5px rgba(74, 46, 27, 0.15);
+    }
+    .btn-blue:active:not(:disabled) { box-shadow: 0 0 0 #1e3a8a; }
+
+    .btn-stop {
+      background: #e5e7eb;
+      color: #374151;
+      box-shadow: 0 4px 0 #9ca3af;
+    }
+
+    /* ボトムナビゲーション */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      z-index: 100;
+      width: min(448px, 100%);
+      height: var(--tab-height);
+      transform: translateX(-50%);
+      display: flex;
+      background: #fff;
+      border-top: 1px solid rgba(74, 46, 27, 0.14);
+      box-shadow: 0 -3px 12px rgba(74, 46, 27, 0.06);
+      padding: 0 4px;
+    }
+
+    .tab-item {
+      flex: 1;
+      border: 0;
+      background: #fff;
+      color: #9ca3af;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
+    .tab-item.active {
+      color: #d97891;
+      background: #fff8fa;
+      border-radius: 10px;
+    }
+    .tab-icon { font-size: 19px; line-height: 1; }
+    .tab-label { font: 700 10px "Zen Maru Gothic", sans-serif; white-space: nowrap; }
+
+    /* ホーム：混雑状況リスト */
+    .section-subtitle {
+      font-family: "Kaisei Decol", serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 18px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--uguisu);
+      display: inline-block;
+    }
+
+    .crowd-item {
+      background: #fff;
+      border: 1px solid rgba(74, 46, 27, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(74, 46, 27, 0.05);
+    }
+
+    .badge {
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .badge-yellow { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+
+    /* ==========================================
+       さくらレンズ（AI判定タブ）専用スタイル
+       ========================================== */
+    .lens-hero {
+      background: linear-gradient(135deg, #fff0f4 0%, #ffe4ec 100%);
+      border: 2px solid var(--sakura);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .lens-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #c95875;
+      text-transform: uppercase;
+      margin: 0 0 2px;
+    }
+    .lens-hero h2 {
+      font-family: "Kaisei Decol", serif;
+      font-size: 22px;
+      margin: 0 0 6px;
+      color: var(--choco);
+    }
+    .lens-lead {
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0;
+      color: #5c3d28;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #6b5344;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .button-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .button-row-half {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 8px;
+    }
+    .button-row .pukkuri-btn {
+      margin-top: 0;
+    }
+
+    .camera-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #1f1610;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 12px 0;
+      border: 2px solid var(--sakura);
+    }
+    .camera-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .camera-guide {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(74, 46, 27, 0.78);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .camera-reticle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 56%;
+      height: 56%;
+      transform: translate(-50%, -56%);
+      border: 2px dashed rgba(255, 183, 197, 0.85);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .live-top {
+      background: var(--sakura-light);
+      border: 1px solid var(--sakura);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      color: var(--choco);
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: #f0e8ea;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sakura) 0%, #e06d88 100%);
+      border-radius: 9999px;
+      transition: width 0.12s linear;
+    }
+    .bar-row.is-top .bar-fill {
+      background: linear-gradient(90deg, #8C9E5E 0%, #6b7a48 100%);
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 2px solid var(--sakura);
+    }
+
+    .status-pill {
+      display: inline-block;
+      background: #f3eff0;
+      color: var(--choco);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      width: 100%;
+    }
+
+    .result-box {
+      background: var(--sakura-light);
+      border: 2px solid var(--sakura);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 6px;
+    }
+    .result-main-name {
+      font-family: "Kaisei Decol", serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #c95875;
+      margin-bottom: 4px;
+    }
+    .advice-box {
+      background: #f7f9f2;
+      border: 1px solid var(--sakura-green);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .foot-note {
+      text-align: center;
+      color: #7a685c;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 4px 8px 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* マップ・アクションボタン */
+    .map-card-btn {
+      width: 100%;
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(74, 46, 27, 0.06);
+    }
+    .map-card-btn.sakura-border { border: 2px solid var(--sakura); }
+    .map-card-btn.uguisu-border { border: 2px solid var(--uguisu); }
+
+    /* SNS投稿カード */
+    .sns-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 46, 27, 0.12);
+      box-shadow: 0 3px 10px rgba(74, 46, 27, 0.06);
+      margin-bottom: 16px;
+    }
+    .sns-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sns-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .sns-body { padding: 12px 14px; }
+    .variety-tag {
+      display: inline-block;
+      background: #ffe4eb;
+      color: #c95875;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    /* スタンプラリー */
+    .stamp-board {
+      background: #fef9f0;
+      border-radius: 18px;
+      padding: 16px;
+      border: 2px dashed var(--choco);
+      margin-bottom: 16px;
+    }
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stamp-slot {
+      aspect-ratio: 1 / 1;
+      background: #fff;
+      border-radius: 14px;
+      border: 2px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s;
+    }
+    .stamp-slot:active { transform: scale(0.97); }
+    .stamp-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #6b7280;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .stamp-circle-empty {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2px dashed #d1d5db;
+    }
+    .stamp-circle-done {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid #fca5a5;
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transform: rotate(-10deg);
+    }
+    .stamp-circle-done span {
+      position: absolute;
+      font-family: "Kaisei Decol", serif;
+      font-weight: 700;
+      color: #fff;
+      font-size: 14px;
+      transform: rotate(10deg);
+    }
+
+    /* 近隣情報 */
+    .shop-card {
+      background: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(74, 46, 27, 0.12);
+      box-shadow: 0 2px 6px rgba(74, 46, 27, 0.05);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .shop-tag {
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* モーダル */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(74, 46, 27, 0.55);
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-content {
+      width: 100%;
+      max-width: 380px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      border: 2px solid var(--choco);
+      border-radius: 20px;
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .modal-content h3 {
+      margin: 0 0 12px;
+      font-family: "Kaisei Decol", serif;
+      font-size: 20px;
+    }
+
+    .setting-section {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--sakura);
+    }
+    .setting-section:last-of-type { border: 0; margin-bottom: 8px; padding-bottom: 0; }
+
+    .tts-toggle-btn, .lang-btn, .close-modal-btn {
+      width: 100%;
+      min-height: 46px;
+      border: 2px solid var(--choco);
+      border-radius: 9999px;
+      background: #fff;
+      color: var(--choco);
+      font: 700 15px "Zen Maru Gothic", sans-serif;
+      cursor: pointer;
+    }
+
+    .tts-toggle-btn.on, .lang-btn.selected { background: var(--sakura); }
+    .tts-note { margin: 8px 0 0; font-size: 13px; }
+    .lang-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .close-modal-btn {
+      width: auto;
+      margin-top: 6px;
+      padding: 8px 32px;
+      background: var(--sakura-green);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--uguisu-shadow);
+    }
+
+    /* フォーム入力 */
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 15px;
+      margin-bottom: 10px;
+      background: #fff;
+      color: var(--choco);
+    }
+
+    /* 音声読み上げアクティブ時の視覚フィードバック */
+    body.tts-active .speakable {
+      cursor: pointer;
+      border-bottom: 2px dashed var(--sakura-green);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ヘッダー -->
+    <header>
+      <h1 class="speakable" data-i18n="appTitle">
+        <i class="fa-solid fa-leaf" style="color: var(--uguisu);"></i> 森町 お花見ナビ
+      </h1>
+      <button class="settings-btn" id="openSettingsBtn" aria-label="設定">
+        <i class="fa-solid fa-gear"></i> <span data-i18n="settingsBtn">設定</span>
+      </button>
+    </header>
+
+    <!-- 1. ホーム -->
+    <main id="page-home" class="page active">
+      <section class="card card-sakura">
+        <h2 class="speakable" data-i18n="welcomeTitle">ようこそ！森町の桜ガイドへ</h2>
+        <p class="speakable" data-i18n="welcomeDesc">QRコードを読み込んでいただきありがとうございます。森町の桜の見どころ案内や、カメラで撮影した桜の品種をAIで調べることができます。</p>
+      </section>
+
+      <!-- 開花予想 -->
+      <section class="card card-sakura-outline" style="text-align: center;">
+        <h2 class="speakable" style="justify-content: center;" data-i18n="forecastTitle">✿ 今年の開花予想 ✿</h2>
+        <p class="speakable" style="font-family: 'Kaisei Decol', serif; font-size: 24px; font-weight: 700; color: #e06d88; margin-bottom: 4px;" data-i18n="forecastStatus">平年より早め！</p>
+        <p class="speakable" style="font-size: 14px; color: #666;" data-i18n="forecastDesc">見頃は5月上旬ごろの見込みです。</p>
+      </section>
+
+      <!-- AIカメラ誘導 -->
+      <section class="card card-green">
+        <h2 class="speakable" data-i18n="tryIdentifyTitle">さくらレンズで品種を調べる</h2>
+        <p class="speakable" data-i18n="tryIdentifyMsg">目の前に咲いている桜の花にカメラを向けると、AI判定の割合がリアルタイムで変化し、森町の固有種を含む桜の品種を判定します。</p>
+        <button class="pukkuri-btn" onclick="switchTab('identify')" data-i18n="goIdentifyBtn">
+          <i class="fa-solid fa-camera"></i> さくらレンズを開く
+        </button>
+      </section>
+
+      <!-- リアルタイム混雑状況 -->
+      <div class="section-subtitle speakable" data-i18n="crowdTitle">リアルタイム混雑状況</div>
+      <div class="crowd-item">
+        <div>
+          <div class="speakable" style="font-weight: 700; font-size: 17px;" data-i18n="parkAoba">青葉ヶ丘公園</div>
+          <div class="speakable" style="font-size: 12px; color: #777;" data-i18n="updated10">最終更新: 10分前</div>
+        </div>
+        <span class="badge badge-yellow speakable" data-i18n="crowdModerate">やや混雑</span>
+      </div>
+      <div class="crowd-item">
+        <div>
+          <div class="speakable" style="font-weight: 700; font-size: 17px;" data-i18n="parkOniushi">オニウシ公園</div>
+          <div class="speakable" style="font-size: 12px; color: #777;" data-i18n="updated15">最終更新: 15分前</div>
+        </div>
+        <span class="badge badge-blue speakable" data-i18n="crowdEmpty">空いている</span>
+      </div>
+    </main>
+
+    <!-- 2. AI判定ページ（さくらレンズ機能統合） -->
+    <main id="page-identify" class="page">
+      <div class="lens-hero">
+        <p class="lens-eyebrow">Hokkaido Mori Town</p>
+        <h2 class="speakable" data-i18n="lensTitle">🌸 さくらレンズ</h2>
+        <p class="lens-lead speakable" data-i18n="lensLead">
+          カメラを桜に向けると、AI判定の割合がリアルタイムで変化します。ソメイヨシノとオオシマザクラのように似た桜は、角度や光によって判定が揺れるため、数秒間の変化を見ながら確認できます。
+        </p>
+      </div>
+
+      <!-- QRコード等で樹木IDが指定された場合に表示 -->
+      <section id="qrSection" class="card card-green hidden">
+        <h2><i class="fa-solid fa-tree" style="color: var(--uguisu);"></i> この桜について</h2>
+        <div id="treeInfo" class="speakable" style="font-size: 14px;"></div>
+      </section>
+
+      <!-- 1) リアルタイムAI判定 -->
+      <section class="card">
+        <h2 class="speakable"><i class="fa-solid fa-video" style="color: var(--uguisu);"></i> 1) リアルタイムAI判定</h2>
+        <p class="hint speakable">
+          「リアルタイム判定開始」を押して、桜の花にカメラを向けてください。判定率のバーがリアルタイムで動きます。
+        </p>
+
+        <div class="button-row">
+          <button id="startRealtimeBtn" type="button" class="pukkuri-btn">
+            <i class="fa-solid fa-play"></i> リアルタイム判定開始
+          </button>
+          <div class="button-row-half">
+            <button id="stopRealtimeBtn" type="button" class="pukkuri-btn btn-stop" disabled>
+              <i class="fa-solid fa-stop"></i> 停止
+            </button>
+            <button id="judge3SecBtn" type="button" class="pukkuri-btn btn-uguisu" disabled>
+              <i class="fa-solid fa-stopwatch"></i> この状態で3秒判定
+            </button>
+          </div>
+        </div>
+
+        <div id="cameraBox" class="camera-box hidden">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div class="camera-reticle"></div>
+          <div class="camera-guide">花を中央に大きく入れてください</div>
+        </div>
+
+        <canvas id="cameraCanvas" class="hidden"></canvas>
+
+        <div id="liveTop" class="live-top speakable">
+          カメラ開始後、ここに現在のトップ判定が表示されます。
+        </div>
+
+        <div id="bars" class="bars"></div>
+      </section>
+
+      <!-- 2) 写真を選んで1回判定 -->
+      <section class="card">
+        <h2 class="speakable"><i class="fa-regular fa-image" style="color: var(--uguisu);"></i> 2) 写真を選んで1回判定</h2>
+        <p class="hint speakable">
+          カメラが使えない場合は、スマホで撮った写真をここで選んで判定できます。
+        </p>
+        <input id="imageInput" type="file" accept="image/*" class="hidden" />
+        <label for="imageInput" class="pukkuri-btn btn-choco" style="margin-top: 0;">
+          <i class="fa-solid fa-folder-open"></i> 写真を選ぶ・撮影する
+        </label>
+        <img id="preview" alt="プレビュー" class="preview-img hidden" />
+      </section>
+
+      <!-- 3) AI判定結果 -->
+      <section class="card">
+        <h2 class="speakable"><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--uguisu);"></i> 3) AI判定結果</h2>
+        <div id="status" class="status-pill speakable">AIモデル読み込み中…</div>
+        <div id="result" class="result speakable"></div>
+      </section>
+
+      <!-- 4) 観察ポイント -->
+      <section class="card">
+        <h2 class="speakable"><i class="fa-solid fa-magnifying-glass" style="color: var(--uguisu);"></i> 4) 観察ポイント</h2>
+        <div id="advice" class="advice-box speakable">
+          カメラ判定または写真判定をすると、観察ポイントが表示されます。
+        </div>
+      </section>
+
+      <footer class="foot-note">
+        <small>
+          ※このアプリは学習用の試作品です。桜の正式な同定は専門資料や専門家の確認が必要です。
+        </small>
+      </footer>
+    </main>
+
+    <!-- 3. マップ・ルート -->
+    <main id="page-map" class="page">
+      <h2 class="page-title speakable" data-i18n="mapPageTitle">
+        <i class="fa-solid fa-map-location-dot" style="color: var(--uguisu);"></i> マップ・ルート
+      </h2>
+
+      <button class="map-card-btn sakura-border" onclick="showSpotGuide('best')">
+        <div>
+          <div class="speakable" style="font-weight: 700; font-size: 17px;" data-i18n="bestSpotTitle">
+            <i class="fa-solid fa-camera-retro" style="color: var(--sakura);"></i> ベスポジマップ
+          </div>
+          <div class="speakable" style="font-size: 13px; color: #666;" data-i18n="bestSpotDesc">いい写真が撮れるスポットを紹介</div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: #aaa;"></i>
+      </button>
+
+      <button class="map-card-btn uguisu-border" onclick="showSpotGuide('dist')">
+        <div>
+          <div class="speakable" style="font-weight: 700; font-size: 17px;" data-i18n="distMapTitle">
+            <i class="fa-solid fa-tree" style="color: var(--uguisu);"></i> 種類別分布図
+          </div>
+          <div class="speakable" style="font-size: 13px; color: #666;" data-i18n="distMapDesc">固有種がどこにあるか全体地図で確認</div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: #aaa;"></i>
+      </button>
+
+      <section id="map-detail-box" class="card hidden" style="background: #fffdf5; border-color: var(--uguisu);">
+        <h3 id="map-detail-title" class="speakable"></h3>
+        <p id="map-detail-text" class="speakable" style="font-size: 14px;"></p>
+      </section>
+
+      <section class="card" style="background: #eff6ff; border-color: #bfdbfe; text-align: center;">
+        <h3 class="speakable" style="justify-content: center;" data-i18n="routeGuideTitle">お目当ての桜まで案内</h3>
+        <p class="speakable" style="font-size: 14px;" data-i18n="routeGuideDesc">現在地から青葉ヶ丘公園・オニウシ公園へ効率よく回れるルートをGoogleマップで確認します。</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=北海道茅部郡森町+青葉ヶ丘公園" target="_blank" rel="noopener" class="pukkuri-btn btn-blue">
+          <i class="fa-solid fa-location-arrow"></i> <span data-i18n="openGmapBtn">Google Mapを開く</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- 4. 写真共有 -->
+    <main id="page-sns" class="page">
+      <h2 class="page-title speakable" data-i18n="snsPageTitle">
+        <i class="fa-solid fa-images" style="color: var(--uguisu);"></i> みんなの桜アルバム
+      </h2>
+
+      <button class="pukkuri-btn" style="margin-top: 0; margin-bottom: 16px;" onclick="togglePostForm()">
+        <i class="fa-solid fa-pen"></i> <span data-i18n="postPhotoBtn">写真を投稿する</span>
+      </button>
+
+      <section id="sns-post-form" class="card card-pink-soft hidden">
+        <h3 style="font-size: 17px;">新しい桜を投稿</h3>
+        <input type="text" id="post-user" class="form-input" placeholder="ニックネーム（例: mori_sakura）">
+        <select id="post-variety" class="form-select">
+          <option value="オニウシキヨタカ">品種: オニウシキヨタカ</option>
+          <option value="ソメイヨシノ">品種: ソメイヨシノ</option>
+          <option value="アオバザクラ">品種: アオバザクラ</option>
+          <option value="ホリイザクラ">品種: ホリイザクラ</option>
+          <option value="コマミザクラ">品種: コマミザクラ</option>
+          <option value="八重桜・その他">品種: 八重桜・その他</option>
+        </select>
+        <input type="file" id="post-image-file" accept="image/*" class="form-input">
+        <textarea id="post-comment" class="form-textarea" rows="2" placeholder="コメントを入力（例: 満開できれいです！）"></textarea>
+        <button class="pukkuri-btn btn-uguisu" onclick="addSnsPost()">投稿をシェアする</button>
+      </section>
+
+      <div id="sns-timeline">
+        <article class="sns-card">
+          <div class="sns-header">
+            <div class="avatar" style="background: var(--sakura);">M</div>
+            <span style="font-weight: 700; font-size: 14px;">sakura_lover</span>
+          </div>
+          <img src="https://placehold.co/400x260/ffb7c5/4a2e1b?text=Oniushi+Kiyotaka" alt="桜の写真" class="sns-img">
+          <div class="sns-body">
+            <div class="variety-tag">品種: オニウシキヨタカ</div>
+            <p class="speakable" style="font-size: 14px;">オニウシ公園で見つけました！満開でとっても綺麗です🌸 #森町 #固有種</p>
+          </div>
+        </article>
+
+        <article class="sns-card">
+          <div class="sns-header">
+            <div class="avatar" style="background: var(--uguisu);">K</div>
+            <span style="font-weight: 700; font-size: 14px;">hokkaido_trip</span>
+          </div>
+          <img src="https://placehold.co/400x260/8C9E5E/ffffff?text=Aobagaoka+Park" alt="桜の写真" class="sns-img">
+          <div class="sns-body">
+            <div class="variety-tag">品種: ソメイヨシノ</div>
+            <p class="speakable" style="font-size: 14px;">青葉ヶ丘公園にて。お弁当持ってきて正解でした🍡</p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- 5. スタンプラリー -->
+    <main id="page-stamp" class="page">
+      <h2 class="page-title speakable" data-i18n="stampPageTitle">
+        <i class="fa-solid fa-stamp" style="color: var(--uguisu);"></i> 固有種スタンプラリー
+      </h2>
+      <p class="speakable" style="text-align: center; font-size: 14px; margin-bottom: 14px;" data-i18n="stampPageDesc">
+        森町ならではの桜を見つけて枠をタップし、スタンプを集めよう！
+      </p>
+
+      <div class="stamp-board">
+        <div class="stamp-grid" id="stamp-grid">
+          <div class="stamp-slot" data-stamp="0" onclick="toggleStamp(0)">
+            <div class="stamp-name">オニウシキヨタカ</div>
+            <div class="stamp-circle-done">
+              <i class="fa-solid fa-certificate" style="font-size: 46px;"></i>
+              <span>済</span>
+            </div>
+          </div>
+          <div class="stamp-slot" data-stamp="1" onclick="toggleStamp(1)">
+            <div class="stamp-name">アオバザクラ</div>
+            <div class="stamp-circle-empty"></div>
+          </div>
+          <div class="stamp-slot" data-stamp="2" onclick="toggleStamp(2)">
+            <div class="stamp-name">ホリイザクラ</div>
+            <div class="stamp-circle-empty"></div>
+          </div>
+          <div class="stamp-slot" data-stamp="3" onclick="toggleStamp(3)">
+            <div class="stamp-name">コマミザクラ</div>
+            <div class="stamp-circle-empty"></div>
+          </div>
+        </div>
+        <div style="margin-top: 14px; text-align: center; font-weight: 700;">
+          <span class="speakable" data-i18n="stampProgressLabel">現在の達成状況:</span>
+          <span id="stamp-count" style="color: #e06d88; font-size: 20px;">1 / 4</span>
+        </div>
+      </div>
+
+      <section class="card">
+        <h3 class="speakable" style="border-bottom: 1px solid #eee; padding-bottom: 8px;" data-i18n="prizeTitle">
+          <i class="fa-solid fa-gift" style="color: var(--sakura);"></i> 集めてもらえる！景品
+        </h3>
+        <ul style="list-style: none; padding: 0; margin: 10px 0 0; font-size: 14px;">
+          <li style="margin-bottom: 10px; display: flex; gap: 8px;">
+            <i class="fa-solid fa-check" style="color: var(--uguisu); margin-top: 4px;"></i>
+            <div class="speakable">
+              <strong>道南杉の桜の花びら詰め合わせ</strong><br>
+              <span style="font-size: 12px; color: #666;">小さな袋に詰めた可愛いアイテム</span>
+            </div>
+          </li>
+          <li style="margin-bottom: 10px; display: flex; gap: 8px;">
+            <i class="fa-solid fa-check" style="color: var(--uguisu); margin-top: 4px;"></i>
+            <div class="speakable">
+              <strong>桜のキーホルダー（レーザー加工）</strong>
+            </div>
+          </li>
+          <li style="display: flex; gap: 8px;">
+            <i class="fa-solid fa-check" style="color: var(--uguisu); margin-top: 4px;"></i>
+            <div class="speakable">
+              <strong>オリジナルコースター</strong><br>
+              <span style="font-size: 12px; color: #666;">生徒制作のデザイン！</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- 6. 近隣情報 -->
+    <main id="page-info" class="page">
+      <h2 class="page-title speakable" data-i18n="infoPageTitle">
+        <i class="fa-solid fa-store" style="color: var(--uguisu);"></i> 近隣情報
+      </h2>
+      <p class="speakable" style="text-align: center; font-size: 14px; margin-bottom: 14px;" data-i18n="infoPageDesc">
+        お花見の前後におすすめのお店
+      </p>
+
+      <div class="shop-card">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+            <span class="shop-tag" style="background: #e06d88;">スイーツ</span>
+            <strong class="speakable">七福堂</strong>
+          </div>
+          <p class="speakable" style="font-size: 13px; color: #666;">美味しい和菓子やお団子でお花見にぴったり。</p>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+            <span class="shop-tag" style="background: #60a5fa;">小売</span>
+            <strong class="speakable">コンビニエンスストア</strong>
+          </div>
+          <p class="speakable" style="font-size: 13px; color: #666;">飲み物やちょっとした買い出しに。</p>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+            <span class="shop-tag" style="background: var(--uguisu);">カフェ・飲食</span>
+            <strong class="speakable">森カフェ</strong>
+          </div>
+          <p class="speakable" style="font-size: 13px; color: #666;">コーヒーと軽食で一休み。</p>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+            <span class="shop-tag" style="background: #fb923c;">飲食</span>
+            <strong class="speakable">マルコ</strong>
+          </div>
+          <p class="speakable" style="font-size: 13px; color: #666;">地元で愛されるお食事処。</p>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+            <span class="shop-tag" style="background: #e06d88;">スイーツ</span>
+            <strong class="speakable">プロンテ</strong>
+          </div>
+          <p class="speakable" style="font-size: 13px; color: #666;">デザートにおすすめ。</p>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+            <span class="shop-tag" style="background: #fb923c;">飲食</span>
+            <strong class="speakable">ウェーブ</strong>
+          </div>
+          <p class="speakable" style="font-size: 13px; color: #666;">しっかりとしたお食事はこちらで。</p>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
+      </div>
+    </main>
+
+    <!-- ボトムナビゲーション -->
+    <nav class="tab-bar" aria-label="メインナビゲーション">
+      <button class="tab-item active" id="tab-home" onclick="switchTab('home')">
+        <span class="tab-icon"><i class="fa-solid fa-house"></i></span>
+        <span class="tab-label" data-i18n="tabHome">ホーム</span>
+      </button>
+      <button class="tab-item" id="tab-identify" onclick="switchTab('identify')">
+        <span class="tab-icon"><i class="fa-solid fa-camera"></i></span>
+        <span class="tab-label" data-i18n="tabIdentify">AI判定</span>
+      </button>
+      <button class="tab-item" id="tab-map" onclick="switchTab('map')">
+        <span class="tab-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+        <span class="tab-label" data-i18n="tabMap">マップ</span>
+      </button>
+      <button class="tab-item" id="tab-sns" onclick="switchTab('sns')">
+        <span class="tab-icon"><i class="fa-solid fa-images"></i></span>
+        <span class="tab-label" data-i18n="tabSns">共有</span>
+      </button>
+      <button class="tab-item" id="tab-stamp" onclick="switchTab('stamp')">
+        <span class="tab-icon"><i class="fa-solid fa-stamp"></i></span>
+        <span class="tab-label" data-i18n="tabStamp">スタンプ</span>
+      </button>
+      <button class="tab-item" id="tab-info" onclick="switchTab('info')">
+        <span class="tab-icon"><i class="fa-solid fa-store"></i></span>
+        <span class="tab-label" data-i18n="tabInfo">近隣</span>
+      </button>
+    </nav>
+
+    <!-- 設定モーダル -->
+    <div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-content">
+        <div class="setting-section">
+          <h3 id="settingsTitle" class="speakable" data-i18n="ttsTitle">音声読み上げ設定</h3>
+          <button class="tts-toggle-btn" id="ttsToggleBtn" onclick="toggleTTS()">
+            <span id="ttsStatusText" data-i18n="ttsOff">音声読み上げ：OFF</span>
+          </button>
+          <p class="tts-note speakable" data-i18n="ttsDesc">ONにすると、画面の文章をタップしたときに女性の声で読み上げます。</p>
+        </div>
+        <div class="setting-section">
+          <h3 class="speakable" data-i18n="selectLangTitle">言語を選択</h3>
+          <div class="lang-list">
+            <button class="lang-btn selected" data-lang="ja" onclick="changeLanguage('ja')">日本語</button>
+            <button class="lang-btn" data-lang="en" onclick="changeLanguage('en')">English</button>
+            <button class="lang-btn" data-lang="zh" onclick="changeLanguage('zh')">中文</button>
+            <button class="lang-btn" data-lang="vi" onclick="changeLanguage('vi')">Tiếng Việt</button>
+          </div>
+        </div>
+        <button class="close-modal-btn" id="closeSettingsBtn" data-i18n="closeBtn">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 多言語辞書
+    // ==========================================
+    const translations = {
+      ja: {
+        appTitle: '森町 お花見ナビ',
+        settingsBtn: '設定',
+        welcomeTitle: 'ようこそ！森町の桜ガイドへ',
+        welcomeDesc: 'QRコードを読み込んでいただきありがとうございます。森町の桜の見どころ案内や、カメラで撮影した桜の品種をAIで調べることができます。',
+        forecastTitle: '✿ 今年の開花予想 ✿',
+        forecastStatus: '平年より早め！',
+        forecastDesc: '見頃は5月上旬ごろの見込みです。',
+        tryIdentifyTitle: 'さくらレンズで品種を調べる',
+        tryIdentifyMsg: '目の前に咲いている桜の花にカメラを向けると、AI判定の割合がリアルタイムで変化し、森町の固有種を含む桜の品種を判定します。',
+        goIdentifyBtn: 'さくらレンズを開く',
+        crowdTitle: 'リアルタイム混雑状況',
+        parkAoba: '青葉ヶ丘公園',
+        parkOniushi: 'オニウシ公園',
+        updated10: '最終更新: 10分前',
+        updated15: '最終更新: 15分前',
+        crowdModerate: 'やや混雑',
+        crowdEmpty: '空いている',
+        lensTitle: '🌸 さくらレンズ',
+        lensLead: 'カメラを桜に向けると、AI判定の割合がリアルタイムで変化します。ソメイヨシノとオオシマザクラのように似た桜は、角度や光によって判定が揺れるため、数秒間の変化を見ながら確認できます。',
+        mapPageTitle: 'マップ・ルート',
+        bestSpotTitle: 'ベスポジマップ',
+        bestSpotDesc: 'いい写真が撮れるスポットを紹介',
+        distMapTitle: '種類別分布図',
+        distMapDesc: '固有種がどこにあるか全体地図で確認',
+        routeGuideTitle: 'お目当ての桜まで案内',
+        routeGuideDesc: '現在地から青葉ヶ丘公園・オニウシ公園へ効率よく回れるルートをGoogleマップで確認します。',
+        openGmapBtn: 'Google Mapを開く',
+        snsPageTitle: 'みんなの桜アルバム',
+        postPhotoBtn: '写真を投稿する',
+        stampPageTitle: '固有種スタンプラリー',
+        stampPageDesc: '森町ならではの桜を見つけて枠をタップし、スタンプを集めよう！',
+        stampProgressLabel: '現在の達成状況:',
+        prizeTitle: '集めてもらえる！景品',
+        infoPageTitle: '近隣情報',
+        infoPageDesc: 'お花見の前後におすすめのお店',
+        tabHome: 'ホーム',
+        tabIdentify: 'AI判定',
+        tabMap: 'マップ',
+        tabSns: '共有',
+        tabStamp: 'スタンプ',
+        tabInfo: '近隣',
+        ttsTitle: '音声読み上げ設定',
+        ttsOn: '音声読み上げ：ON',
+        ttsOff: '音声読み上げ：OFF',
+        ttsDesc: 'ONにすると、画面の文章をタップしたときに女性の声で読み上げます。',
+        ttsActivatedMsg: '音声読み上げをオンにしました。読みたい文章をタップしてください。',
+        selectLangTitle: '言語を選択',
+        closeBtn: '閉じる'
+      },
+      en: {
+        appTitle: 'Mori Sakura Navi',
+        settingsBtn: 'Settings',
+        welcomeTitle: 'Welcome to Mori Town Sakura Guide',
+        welcomeDesc: 'Thank you for scanning the QR code. Explore local cherry blossom spots and identify varieties with AI.',
+        forecastTitle: '✿ Bloom Forecast ✿',
+        forecastStatus: 'Earlier than usual!',
+        forecastDesc: 'Best viewing expected around early May.',
+        tryIdentifyTitle: 'Identify with Sakura Lens',
+        tryIdentifyMsg: 'Point your camera at cherry blossoms to see real-time AI probability bars and identify local varieties.',
+        goIdentifyBtn: 'Open Sakura Lens',
+        crowdTitle: 'Real-Time Crowd Status',
+        parkAoba: 'Aobagaoka Park',
+        parkOniushi: 'Oniushi Park',
+        updated10: 'Updated: 10 mins ago',
+        updated15: 'Updated: 15 mins ago',
+        crowdModerate: 'Moderate',
+        crowdEmpty: 'Not Crowded',
+        lensTitle: '🌸 Sakura Lens',
+        lensLead: 'Point your camera at cherry blossoms to watch AI probability bars change in real time.',
+        mapPageTitle: 'Maps & Routes',
+        bestSpotTitle: 'Best Photo Spots',
+        bestSpotDesc: 'Recommended spots for great photos',
+        distMapTitle: 'Variety Distribution',
+        distMapDesc: 'Check where native species are located',
+        routeGuideTitle: 'Navigate to the Sakura',
+        routeGuideDesc: 'Open Google Maps to find the best route from your current location.',
+        openGmapBtn: 'Open Google Maps',
+        snsPageTitle: 'Sakura Photo Album',
+        postPhotoBtn: 'Post a Photo',
+        stampPageTitle: 'Native Sakura Stamp Rally',
+        stampPageDesc: 'Find Mori Town native cherry blossoms and tap to collect stamps!',
+        stampProgressLabel: 'Progress:',
+        prizeTitle: 'Collect Stamps for Prizes!',
+        infoPageTitle: 'Nearby Shops',
+        infoPageDesc: 'Recommended spots around the parks',
+        tabHome: 'Home',
+        tabIdentify: 'AI Cam',
+        tabMap: 'Map',
+        tabSns: 'Album',
+        tabStamp: 'Stamps',
+        tabInfo: 'Shops',
+        ttsTitle: 'Voice Read-Aloud',
+        ttsOn: 'Voice Read-Aloud: ON',
+        ttsOff: 'Voice Read-Aloud: OFF',
+        ttsDesc: 'When ON, tapping text on the screen will read it aloud in a female voice.',
+        ttsActivatedMsg: 'Voice read-aloud is now on. Tap any text you would like to hear.',
+        selectLangTitle: 'Select Language',
+        closeBtn: 'Close'
+      },
+      zh: {
+        appTitle: '森町赏樱导航',
+        settingsBtn: '设置',
+        welcomeTitle: '欢迎使用森町樱花指南',
+        welcomeDesc: '感谢您扫描二维码。您可以浏览赏樱地点，并使用AI识别樱花品种。',
+        forecastTitle: '✿ 今年开花预测 ✿',
+        forecastStatus: '比往年更早！',
+        forecastDesc: '预计最佳观赏期在5月上旬左右。',
+        tryIdentifyTitle: '使用樱花镜头识别品种',
+        tryIdentifyMsg: '将相机对准樱花，AI识别比例会实时变化，帮助您识别森町固有品种。',
+        goIdentifyBtn: '打开樱花镜头',
+        crowdTitle: '实时拥挤状况',
+        parkAoba: '青叶丘公园',
+        parkOniushi: '鬼牛公园 (Oniushi)',
+        updated10: '最后更新: 10分钟前',
+        updated15: '最后更新: 15分钟前',
+        crowdModerate: '略微拥挤',
+        crowdEmpty: '空闲',
+        lensTitle: '🌸 樱花镜头 (Sakura Lens)',
+        lensLead: '将相机对准樱花，AI识别比例会实时变化。相似品种受光线角度影响，可通过3秒连续判定确认。',
+        mapPageTitle: '地图与路线',
+        bestSpotTitle: '最佳拍照点地图',
+        bestSpotDesc: '介绍适合拍照的绝佳地点',
+        distMapTitle: '品种分布图',
+        distMapDesc: '在地图上确认固有品种的位置',
+        routeGuideTitle: '导航至心仪的樱花',
+        routeGuideDesc: '使用Google地图确认从当前位置出发的高效路线。',
+        openGmapBtn: '打开 Google 地图',
+        snsPageTitle: '大家的樱花相册',
+        postPhotoBtn: '发布照片',
+        stampPageTitle: '固有品种集章活动',
+        stampPageDesc: '寻找森町特有的樱花，点击方框收集印章吧！',
+        stampProgressLabel: '当前进度:',
+        prizeTitle: '集齐印章赢取奖品！',
+        infoPageTitle: '周边信息',
+        infoPageDesc: '赏花前后推荐的店铺',
+        tabHome: '首页',
+        tabIdentify: 'AI识别',
+        tabMap: '地图',
+        tabSns: '相册',
+        tabStamp: '集章',
+        tabInfo: '周边',
+        ttsTitle: '语音朗读设置',
+        ttsOn: '语音朗读：开启',
+        ttsOff: '语音朗读：关闭',
+        ttsDesc: '开启后，点击屏幕上的文字即可使用女声朗读。',
+        ttsActivatedMsg: '已开启语音朗读，请点击想要收听的文字。',
+        selectLangTitle: '选择语言',
+        closeBtn: '关闭'
+      },
+      vi: {
+        appTitle: 'Cẩm nang Sakura Mori',
+        settingsBtn: 'Cài đặt',
+        welcomeTitle: 'Chào mừng đến với Cẩm nang Hoa Anh Đào',
+        welcomeDesc: 'Cảm ơn bạn đã quét mã QR. Khám phá các điểm ngắm hoa và nhận diện giống hoa bằng AI.',
+        forecastTitle: '✿ Dự báo hoa nở ✿',
+        forecastStatus: 'Sớm hơn mọi năm!',
+        forecastDesc: 'Thời điểm ngắm hoa đẹp nhất dự kiến vào đầu tháng 5.',
+        tryIdentifyTitle: 'Nhận diện bằng Sakura Lens',
+        tryIdentifyMsg: 'Hướng camera vào hoa anh đào để xem tỷ lệ dự đoán AI thay đổi theo thời gian thực.',
+        goIdentifyBtn: 'Mở Sakura Lens',
+        crowdTitle: 'Tình trạng đông đúc',
+        parkAoba: 'Công viên Aobagaoka',
+        parkOniushi: 'Công viên Oniushi',
+        updated10: 'Cập nhật: 10 phút trước',
+        updated15: 'Cập nhật: 15 phút trước',
+        crowdModerate: 'Hơi đông',
+        crowdEmpty: 'Thoáng đãng',
+        lensTitle: '🌸 Sakura Lens',
+        lensLead: 'Hướng camera vào hoa anh đào để xem tỷ lệ AI thay đổi trực tiếp và kiểm tra trong 3 giây.',
+        mapPageTitle: 'Bản đồ & Lộ trình',
+        bestSpotTitle: 'Điểm chụp ảnh đẹp',
+        bestSpotDesc: 'Giới thiệu các góc chụp ảnh lý tưởng',
+        distMapTitle: 'Bản đồ phân bố giống hoa',
+        distMapDesc: 'Xem vị trí các giống hoa đặc hữu trên bản đồ',
+        routeGuideTitle: 'Chỉ đường đến điểm ngắm hoa',
+        routeGuideDesc: 'Mở Google Maps để xem lộ trình thuận tiện nhất từ vị trí của bạn.',
+        openGmapBtn: 'Mở Google Map',
+        snsPageTitle: 'Album Hoa Anh Đào',
+        postPhotoBtn: 'Đăng ảnh',
+        stampPageTitle: 'Sưu tầm tem hoa đặc hữu',
+        stampPageDesc: 'Tìm các giống hoa đặc trưng của Mori và chạm vào ô để sưu tầm tem!',
+        stampProgressLabel: 'Tiến độ:',
+        prizeTitle: 'Sưu tầm tem nhận quà!',
+        infoPageTitle: 'Thông tin lân cận',
+        infoPageDesc: 'Các cửa hàng gợi ý quanh công viên',
+        tabHome: 'Trang chủ',
+        tabIdentify: 'AI Camera',
+        tabMap: 'Bản đồ',
+        tabSns: 'Album',
+        tabStamp: 'Tem',
+        tabInfo: 'Quán xá',
+        ttsTitle: 'Đọc văn bản bằng giọng nói',
+        ttsOn: 'Đọc giọng nói: BẬT',
+        ttsOff: 'Đọc giọng nói: TẮT',
+        ttsDesc: 'Khi BẬT, chạm vào văn bản để nghe giọng nữ đọc.',
+        ttsActivatedMsg: 'Đã bật tính năng đọc giọng nói. Hãy chạm vào văn bản bạn muốn nghe.',
+        selectLangTitle: 'Chọn ngôn ngữ',
+        closeBtn: 'Đóng'
+      }
+    };
+
+    let currentLang = 'ja';
+    let isTTSEnabled = false;
+
+    // ==========================================
+    // 2. タブ切り替え（カメラ自動停止対応）
+    // ==========================================
+    function switchTab(tabName) {
+      if (tabName !== 'identify' && isRealtimeRunning) {
+        stopRealtimeCamera();
+      }
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById('page-' + tabName).classList.add('active');
+      document.querySelectorAll('.tab-item').forEach(tab => tab.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // ==========================================
+    // 3. さくらレンズ（リアルタイムAI判定 + 3秒判定 + 写真1回判定）
+    // ==========================================
+    const MODEL_BASE_URL = "https://kamofumiyoshi.com/tamagawa/mori/003/";
+    let tmModel = null;
+    let maxPredictions = 0;
+    let mediaStream = null;
+    let isRealtimeRunning = false;
+    let animFrameId = null;
+    let is3SecJudging = false;
+
+    const startRealtimeBtn = document.getElementById('startRealtimeBtn');
+    const stopRealtimeBtn = document.getElementById('stopRealtimeBtn');
+    const judge3SecBtn = document.getElementById('judge3SecBtn');
+    const cameraBox = document.getElementById('cameraBox');
+    const cameraVideo = document.getElementById('cameraVideo');
+    const liveTopEl = document.getElementById('liveTop');
+    const barsContainer = document.getElementById('bars');
+    const imageInput = document.getElementById('imageInput');
+    const previewImg = document.getElementById('preview');
+    const statusEl = document.getElementById('status');
+    const resultEl = document.getElementById('result');
+    const adviceEl = document.getElementById('advice');
+
+    // QRコードURLパラメータ対応（例: ?tree=oniushi）
+    function checkTreeQueryParam() {
+      const params = new URLSearchParams(window.location.search);
+      const treeId = params.get('tree');
+      if (!treeId) return;
+
+      const treeData = {
+        oniushi: {
+          name: 'オニウシキヨタカ（オニウシ公園）',
+          desc: '森町固有の貴重な桜です。花びらがやや大きく、上品な淡紅色をしています。'
+        },
+        aoba: {
+          name: 'アオバザクラ（青葉ヶ丘公園）',
+          desc: '青葉ヶ丘公園で見られる森町ゆかりの桜です。花と若葉のコントラストが特徴です。'
+        },
+        horii: {
+          name: 'ホリイザクラ（青葉ヶ丘公園）',
+          desc: '森町で発見・育成された固有種の一つです。花つきが良く華やかな印象があります。'
+        },
+        komami: {
+          name: 'コマミザクラ（青葉ヶ丘公園）',
+          desc: '森町の固有種の一つで、可憐な花姿が特徴です。'
+        }
+      };
+
+      const info = treeData[treeId.toLowerCase()];
+      if (info) {
+        const qrSection = document.getElementById('qrSection');
+        const treeInfo = document.getElementById('treeInfo');
+        qrSection.classList.remove('hidden');
+        treeInfo.innerHTML = `<strong>${info.name}</strong><br>${info.desc}`;
+      }
+    }
+
+    // Teachable Machineモデルの初期ロード
+    async function initSakuraLensModel() {
+      try {
+        statusEl.textContent = "AIモデル読み込み中…";
+        tmModel = await tmImage.load(
+          MODEL_BASE_URL + "model.json",
+          MODEL_BASE_URL + "metadata.json"
+        );
+        maxPredictions = tmModel.getTotalClasses();
+        statusEl.textContent = "AIモデル準備完了！カメラまたは写真で判定できます。";
+        buildProbabilityBars(tmModel.getClassLabels());
+      } catch (err) {
+        console.error("モデル読み込みエラー:", err);
+        statusEl.textContent = "モデルの読み込みに失敗しました。通信環境を確認してください。";
+      }
+    }
+
+    // 判定率バーのDOM構築
+    function buildProbabilityBars(labels) {
+      barsContainer.innerHTML = "";
+      labels.forEach((label, idx) => {
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.id = `bar-row-${idx}`;
+        row.innerHTML = `
+          <div class="bar-label-row">
+            <span class="bar-name">${escapeHtml(label)}</span>
+            <span class="bar-pct" id="bar-pct-${idx}">0%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="bar-fill-${idx}"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      });
+    }
+
+    // 判定率バーの更新
+    function updateProbabilityBars(predictions) {
+      let topIdx = 0;
+      for (let i = 1; i < predictions.length; i++) {
+        if (predictions[i].probability > predictions[topIdx].probability) {
+          topIdx = i;
+        }
+      }
+
+      predictions.forEach((pred, idx) => {
+        const pct = (pred.probability * 100).toFixed(1);
+        const fillEl = document.getElementById(`bar-fill-${idx}`);
+        const pctEl = document.getElementById(`bar-pct-${idx}`);
+        const rowEl = document.getElementById(`bar-row-${idx}`);
+        if (fillEl) fillEl.style.width = `${pct}%`;
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (rowEl) rowEl.classList.toggle('is-top', idx === topIdx);
+      });
+
+      const topPred = predictions[topIdx];
+      const topPct = (topPred.probability * 100).toFixed(1);
+      if (!is3SecJudging) {
+        liveTopEl.innerHTML = `現在のトップ判定：<span style="color:#c95875;">${escapeHtml(topPred.className)}</span>（${topPct}%）`;
+      }
+      return topPred;
+    }
+
+    // 品種ごとの観察ポイント生成
+    function getSakuraAdvice(className) {
+      if (className.includes("ソメイヨシノ")) {
+        return "【観察ポイント：ソメイヨシノ】\n・花が咲くときは葉がまだ出ておらず、木全体が淡いピンク色に染まります。\n・花びらの色は咲き始めは淡紅色で、満開に近づくと白っぽくなります。\n・がく筒（花の付け根）に細かい毛がたくさん生えているのが特徴です。";
+      } else if (className.includes("オオシマザクラ")) {
+        return "【観察ポイント：オオシマザクラ】\n・花と同時に緑色の若葉（桜餅の葉に使われる香り高い葉）が開くことが多いです。\n・花びらは純白に近く、ソメイヨシノより大きくしっかりしています。\n・がく筒に毛がなくツルツルしている点で見分けられます。";
+      } else if (className.includes("オニウシ")) {
+        return "【観察ポイント：オニウシキヨタカ（森町固有種）】\n・オニウシ公園を中心に植栽されている森町ならではの貴重な桜です。\n・花びらの枚数や重なり方、花柄の長さをじっくり観察してみましょう。";
+      } else if (className.includes("アオバ")) {
+        return "【観察ポイント：アオバザクラ（森町固有種）】\n・青葉ヶ丘公園にちなんで名付けられた森町の固有種です。\n・花びらの色合いや咲き方を他の桜と見比べてみましょう。";
+      } else if (className.includes("ホリイ")) {
+        return "【観察ポイント：ホリイザクラ（森町固有種）】\n・森町で育成・発見された固有種です。花つきが良く、ふんわりとした花姿を観察できます。";
+      } else if (className.includes("コマミ")) {
+        return "【観察ポイント：コマミザクラ（森町固有種）】\n・森町固有の品種の一つです。花の大きさや花びらの切れ込みに注目して観察してみましょう。";
+      } else if (className.includes("八重")) {
+        return "【観察ポイント：八重桜】\n・花びらが何重にも重なり、手毬のように丸くボリュームがあるのが特徴です。\n・ソメイヨシノより少し遅れて見頃を迎えます。";
+      } else {
+        return `【観察ポイント：${className}】\n・花びらの枚数（5枚の一重か、多い八重か）、花と葉が同時に出ているか、花の色合い（白〜濃紅色）を観察すると特徴がわかります。`;
+      }
+    }
+
+    // 確定結果の表示
+    function renderFinalResult(className, probability, modeLabel) {
+      const pct = (probability * 100).toFixed(1);
+      const adviceText = getSakuraAdvice(className);
+
+      resultEl.innerHTML = `
+        <div class="result-box">
+          <div style="font-size:12px; font-weight:700; color:#7a685c;">${escapeHtml(modeLabel)}</div>
+          <div class="result-main-name">${escapeHtml(className)}</div>
+          <div style="font-size:14px; font-weight:700;">AI一致度：${pct}%</div>
+        </div>
+      `;
+      adviceEl.textContent = adviceText;
+
+      if (isTTSEnabled) {
+        speakText(`判定結果は、${className}、一致度${pct}パーセントです。${adviceText}`);
+      }
+    }
+
+    // リアルタイムカメラ開始
+    startRealtimeBtn.addEventListener('click', async () => {
+      if (!tmModel) {
+        statusEl.textContent = "AIモデルを読み込み中です。少々お待ちください…";
+        await initSakuraLensModel();
+        if (!tmModel) return;
+      }
+
+      try {
+        statusEl.textContent = "カメラを起動しています…";
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        cameraVideo.srcObject = mediaStream;
+        await cameraVideo.play();
+
+        cameraBox.classList.remove('hidden');
+        isRealtimeRunning = true;
+        startRealtimeBtn.disabled = true;
+        stopRealtimeBtn.disabled = false;
+        judge3SecBtn.disabled = false;
+        statusEl.textContent = "リアルタイム判定中… 花を画面中央に入れてください。";
+
+        realtimeLoop();
+      } catch (err) {
+        console.error("カメラ起動エラー:", err);
+        statusEl.textContent = "カメラを起動できませんでした。ブラウザのカメラ許可を確認するか、下の「2) 写真を選んで1回判定」をご利用ください。";
+      }
+    });
+
+    // リアルタイム推論ループ
+    async function realtimeLoop() {
+      if (!isRealtimeRunning) return;
+      if (cameraVideo.readyState >= 2 && tmModel) {
+        const predictions = await tmModel.predict(cameraVideo);
+        updateProbabilityBars(predictions);
+      }
+      animFrameId = requestAnimationFrame(realtimeLoop);
+    }
+
+    // リアルタイムカメラ停止
+    function stopRealtimeCamera() {
+      isRealtimeRunning = false;
+      is3SecJudging = false;
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+        mediaStream = null;
+      }
+      cameraVideo.srcObject = null;
+      cameraBox.classList.add('hidden');
+      startRealtimeBtn.disabled = false;
+      stopRealtimeBtn.disabled = true;
+      judge3SecBtn.disabled = true;
+      statusEl.textContent = "カメラを停止しました。";
+    }
+
+    stopRealtimeBtn.addEventListener('click', stopRealtimeCamera);
+
+    // 3秒間連続サンプリング平均判定
+    judge3SecBtn.addEventListener('click', async () => {
+      if (!isRealtimeRunning || !tmModel || is3SecJudging) return;
+
+      is3SecJudging = true;
+      judge3SecBtn.disabled = true;
+      const durationMs = 3000;
+      const startTime = performance.now();
+      const sumProbs = new Array(maxPredictions).fill(0);
+      const classNames = tmModel.getClassLabels();
+      let sampleCount = 0;
+
+      statusEl.textContent = "3秒間の判定データを集計中… そのままお待ちください。";
+
+      while (isRealtimeRunning && performance.now() - startTime < durationMs) {
+        const elapsed = performance.now() - startTime;
+        const remainSec = Math.max(0.1, (durationMs - elapsed) / 1000).toFixed(1);
+        liveTopEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 3秒判定計測中… 残り <strong>${remainSec}秒</strong>`;
+
+        if (cameraVideo.readyState >= 2) {
+          const preds = await tmModel.predict(cameraVideo);
+          preds.forEach((p, idx) => {
+            sumProbs[idx] += p.probability;
+          });
+          sampleCount++;
+        }
+        await new Promise(r => setTimeout(r, 120));
+      }
+
+      is3SecJudging = false;
+      if (isRealtimeRunning) judge3SecBtn.disabled = false;
+
+      if (sampleCount > 0) {
+        const avgPredictions = classNames.map((name, idx) => ({
+          className: name,
+          probability: sumProbs[idx] / sampleCount
+        }));
+
+        const best = updateProbabilityBars(avgPredictions);
+        statusEl.textContent = `3秒間の平均判定が完了しました（${sampleCount}フレーム集計）。`;
+        renderFinalResult(best.className, best.probability, "3秒間平均AI判定結果");
+      }
+    });
+
+    // 2) 写真を選んで1回判定
+    imageInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (isRealtimeRunning) {
+        stopRealtimeCamera();
+      }
+
+      if (!tmModel) {
+        statusEl.textContent = "AIモデル読み込み中…";
+        await initSakuraLensModel();
+        if (!tmModel) return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        previewImg.src = ev.target.result;
+        previewImg.classList.remove('hidden');
+
+        previewImg.onload = async () => {
+          statusEl.textContent = "選択された写真をAIで判定中…";
+          const predictions = await tmModel.predict(previewImg);
+          const best = updateProbabilityBars(predictions);
+          statusEl.textContent = "写真の判定が完了しました！";
+          renderFinalResult(best.className, best.probability, "写真1回AI判定結果");
+        };
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ==========================================
+    // 4. マップ・SNS・スタンプラリー機能
+    // ==========================================
+    function showSpotGuide(type) {
+      const box = document.getElementById('map-detail-box');
+      const title = document.getElementById('map-detail-title');
+      const text = document.getElementById('map-detail-text');
+      box.classList.remove('hidden');
+
+      if (type === 'best') {
+        title.innerHTML = '<i class="fa-solid fa-camera-retro" style="color: var(--sakura);"></i> ベスポジ紹介';
+        text.textContent = '・青葉ヶ丘公園 中央の桜並木トンネル：見上げると空一面がピンク色に染まります。\n・オニウシ公園 展望エリア：駒ヶ岳を背景に桜を撮影できる絶好のポイントです。';
+      } else {
+        title.innerHTML = '<i class="fa-solid fa-tree" style="color: var(--uguisu);"></i> 森町の固有種分布';
+        text.textContent = '・オニウシキヨタカ：オニウシ公園を中心に植栽されています。\n・アオバザクラ / ホリイザクラ / コマミザクラ：青葉ヶ丘公園内の案内板付近で観察できます。';
+      }
+      if (isTTSEnabled) speakText(text.textContent);
+    }
+
+    function togglePostForm() {
+      document.getElementById('sns-post-form').classList.toggle('hidden');
+    }
+
+    function addSnsPost() {
+      const user = document.getElementById('post-user').value.trim() || 'guest_sakura';
+      const variety = document.getElementById('post-variety').value;
+      const comment = document.getElementById('post-comment').value.trim() || '森町の桜、とっても綺麗でした🌸';
+      const fileInput = document.getElementById('post-image-file');
+      const timeline = document.getElementById('sns-timeline');
+
+      const insertCard = (imgSrc) => {
+        const initial = user.charAt(0).toUpperCase();
+        const article = document.createElement('article');
+        article.className = 'sns-card';
+        article.innerHTML = `
+          <div class="sns-header">
+            <div class="avatar" style="background: var(--sakura-green);">${escapeHtml(initial)}</div>
+            <span style="font-weight: 700; font-size: 14px;">${escapeHtml(user)}</span>
+          </div>
+          <img src="${imgSrc}" alt="投稿された桜" class="sns-img">
+          <div class="sns-body">
+            <div class="variety-tag">品種: ${escapeHtml(variety)}</div>
+            <p class="speakable" style="font-size: 14px;">${escapeHtml(comment)}</p>
+          </div>
+        `;
+        timeline.prepend(article);
+        document.getElementById('post-comment').value = '';
+        fileInput.value = '';
+        document.getElementById('sns-post-form').classList.add('hidden');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => insertCard(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        insertCard('https://placehold.co/400x260/ffb7c5/4a2e1b?text=Mori+Sakura');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    const stampState = [true, false, false, false];
+    function toggleStamp(index) {
+      stampState[index] = !stampState[index];
+      const slot = document.querySelector(`.stamp-slot[data-stamp="${index}"]`);
+      const oldBadge = slot.querySelector('.stamp-circle-done, .stamp-circle-empty');
+      if (stampState[index]) {
+        oldBadge.outerHTML = `<div class="stamp-circle-done"><i class="fa-solid fa-certificate" style="font-size: 46px;"></i><span>済</span></div>`;
+      } else {
+        oldBadge.outerHTML = `<div class="stamp-circle-empty"></div>`;
+      }
+      const count = stampState.filter(Boolean).length;
+      document.getElementById('stamp-count').textContent = `${count} / 4`;
+    }
+
+    // ==========================================
+    // 5. 音声読み上げ（TTS）＆設定モーダル
+    // ==========================================
+    function toggleTTS() {
+      isTTSEnabled = !isTTSEnabled;
+      document.body.classList.toggle('tts-active', isTTSEnabled);
+      document.getElementById('ttsToggleBtn').classList.toggle('on', isTTSEnabled);
+      const status = document.getElementById('ttsStatusText');
+      status.innerText = isTTSEnabled ? translations[currentLang].ttsOn : translations[currentLang].ttsOff;
+      if (isTTSEnabled) speakText(translations[currentLang].ttsActivatedMsg);
+      else if ('speechSynthesis' in window) speechSynthesis.cancel();
+    }
+
+    function speakText(text) {
+      if (!isTTSEnabled || !text || !('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = { ja:'ja-JP', en:'en-US', zh:'zh-CN', vi:'vi-VN' }[currentLang] || 'ja-JP';
+      utterance.rate = 0.95;
+      utterance.pitch = 1.15;
+      const voices = speechSynthesis.getVoices();
+      const langVoices = voices.filter(v => v.lang.toLowerCase().includes(currentLang));
+      const preferred = langVoices.find(v => /female|woman|kyoko|haruka|nanami|samantha|victoria|tingting|linh|hoaimy|google/i.test(v.name));
+      if (preferred) utterance.voice = preferred;
+      else if (langVoices.length) utterance.voice = langVoices[0];
+      speechSynthesis.speak(utterance);
+    }
+
+    document.addEventListener('click', event => {
+      if (!isTTSEnabled) return;
+      const target = event.target.closest('.speakable, button');
+      if (target && target.id !== 'ttsToggleBtn') speakText(target.innerText);
+    });
+
+    const settingsModal = document.getElementById('settingsModal');
+    document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) settingsModal.classList.remove('open');
+    });
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.innerText = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.lang === lang));
+      document.getElementById('ttsStatusText').innerText = isTTSEnabled ? dict.ttsOn : dict.ttsOff;
+      settingsModal.classList.remove('open');
+      if (isTTSEnabled) speakText(dict.welcomeTitle);
+    }
+
+    if ('speechSynthesis' in window) {
+      speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+    }
+
+    // 初期化実行
+    window.addEventListener('DOMContentLoaded', () => {
+      checkTreeQueryParam();
+      initSakuraLensModel();
+    });
+  </script>
+</body>
+</html>
