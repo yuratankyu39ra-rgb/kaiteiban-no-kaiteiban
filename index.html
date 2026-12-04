@@ -207,6 +207,94 @@
       box-shadow: 0 4px 0 #9ca3af;
     }
 
+    /* ==========================================
+       AI判定ページ専用：上下配置の大きなタップボタン
+       ========================================== */
+    .big-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .big-tap-btn {
+      width: 100%;
+      min-height: 92px;
+      padding: 16px 20px;
+      border-radius: 22px;
+      border: 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .big-tap-btn:active {
+      transform: translateY(4px);
+    }
+
+    .big-tap-btn-top {
+      background: linear-gradient(135deg, #ffb7c5 0%, #ff9eb2 100%);
+      color: var(--choco);
+      box-shadow: 0 6px 0 var(--sakura-dark), 0 8px 16px rgba(224, 147, 163, 0.35);
+    }
+    .big-tap-btn-top:active {
+      box-shadow: 0 1px 0 var(--sakura-dark), 0 2px 6px rgba(224, 147, 163, 0.35);
+    }
+
+    .big-tap-btn-bottom {
+      background: linear-gradient(135deg, #8C9E5E 0%, #788a4d 100%);
+      color: #fff;
+      box-shadow: 0 6px 0 var(--uguisu-shadow), 0 8px 16px rgba(107, 122, 72, 0.3);
+    }
+    .big-tap-btn-bottom:active {
+      box-shadow: 0 1px 0 var(--uguisu-shadow), 0 2px 6px rgba(107, 122, 72, 0.3);
+    }
+
+    .big-tap-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .big-tap-btn-top .big-tap-icon {
+      background: rgba(255, 255, 255, 0.85);
+      color: #c95875;
+    }
+
+    .big-tap-btn-bottom .big-tap-icon {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .big-tap-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .big-tap-title {
+      font-family: "Kaisei Decol", serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .big-tap-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+
     /* ボトムナビゲーション */
     .tab-bar {
       position: fixed;
@@ -423,7 +511,7 @@
       max-height: 240px;
       object-fit: cover;
       border-radius: 12px;
-      margin-top: 10px;
+      margin-top: 12px;
       border: 2px solid var(--sakura);
     }
 
@@ -756,7 +844,7 @@
         <p class="lens-eyebrow">Hokkaido Mori Town</p>
         <h2 class="speakable" data-i18n="lensTitle">🌸 さくらレンズ</h2>
         <p class="lens-lead speakable" data-i18n="lensLead">
-          カメラを桜に向けると、AI判定の割合がリアルタイムで変化します。ソメイヨシノとオオシマザクラのように似た桜は、角度や光によって判定が揺れるため、数秒間の変化を見ながら確認できます。
+          カメラで桜を撮影すると、そのままAIが品種を判定します。下のボタンから外部の判定ページを開くこともできます。
         </p>
       </div>
 
@@ -766,11 +854,64 @@
         <div id="treeInfo" class="speakable" style="font-size: 14px;"></div>
       </section>
 
-      <!-- 1) リアルタイムAI判定 -->
+      <!-- 上下配置の大きなタップボタン -->
+      <section class="big-action-stack" aria-label="AI判定アクション">
+        <!-- カメラ撮影用 hidden input -->
+        <input id="directPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+
+        <!-- 上のタップボタン：写真を撮ってそのままAI判定 -->
+        <label for="directPhotoInput" class="big-tap-btn big-tap-btn-top" role="button" tabindex="0">
+          <span class="big-tap-icon" aria-hidden="true">
+            <!-- シンプルなカメラアイコン -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </span>
+          <span class="big-tap-text">
+            <span class="big-tap-title">写真を撮ってAI判定</span>
+            <span class="big-tap-sub">カメラで撮影するとそのまま品種を判定します</span>
+          </span>
+        </label>
+
+        <!-- 下のタップボタン：指定リンクへ移動 -->
+        <a href="https://kamofumiyoshi.com/tamagawa/mori/003/" target="_blank" rel="noopener noreferrer" class="big-tap-btn big-tap-btn-bottom">
+          <span class="big-tap-icon" aria-hidden="true">
+            <!-- シンプルな外部リンクアイコン -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </span>
+          <span class="big-tap-text">
+            <span class="big-tap-title">さくらレンズ専用ページへ</span>
+            <span class="big-tap-sub">外部リンクを開いて詳しく調べる</span>
+          </span>
+        </a>
+      </section>
+
+      <!-- 撮影プレビュー＆AI判定結果（撮影後に自動スクロール表示） -->
+      <section id="resultSection" class="card">
+        <h2 class="speakable"><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--uguisu);"></i> AI判定結果</h2>
+        <div id="status" class="status-pill speakable">AIモデル読み込み中…</div>
+        <img id="preview" alt="撮影した桜のプレビュー" class="preview-img hidden" />
+        <div id="result" class="result speakable"></div>
+      </section>
+
+      <!-- 観察ポイント -->
       <section class="card">
-        <h2 class="speakable"><i class="fa-solid fa-video" style="color: var(--uguisu);"></i> 1) リアルタイムAI判定</h2>
+        <h2 class="speakable"><i class="fa-solid fa-magnifying-glass" style="color: var(--uguisu);"></i> 観察ポイント</h2>
+        <div id="advice" class="advice-box speakable">
+          上のボタンから写真を撮影すると、判定結果と観察ポイントが表示されます。
+        </div>
+      </section>
+
+      <!-- リアルタイムAI判定＆アルバム選択（サブ機能） -->
+      <section class="card">
+        <h2 class="speakable"><i class="fa-solid fa-video" style="color: var(--uguisu);"></i> リアルタイムAI判定・アルバム選択</h2>
         <p class="hint speakable">
-          「リアルタイム判定開始」を押して、桜の花にカメラを向けてください。判定率のバーがリアルタイムで動きます。
+          動画でリアルタイムに割合を確認したり、端末に保存済みの写真を選んで判定することもできます。
         </p>
 
         <div class="button-row">
@@ -782,9 +923,13 @@
               <i class="fa-solid fa-stop"></i> 停止
             </button>
             <button id="judge3SecBtn" type="button" class="pukkuri-btn btn-uguisu" disabled>
-              <i class="fa-solid fa-stopwatch"></i> この状態で3秒判定
+              <i class="fa-solid fa-stopwatch"></i> 3秒平均判定
             </button>
           </div>
+          <input id="imageInput" type="file" accept="image/*" class="hidden" />
+          <label for="imageInput" class="pukkuri-btn btn-choco">
+            <i class="fa-solid fa-folder-open"></i> 保存済み写真から選ぶ
+          </label>
         </div>
 
         <div id="cameraBox" class="camera-box hidden">
@@ -796,38 +941,10 @@
         <canvas id="cameraCanvas" class="hidden"></canvas>
 
         <div id="liveTop" class="live-top speakable">
-          カメラ開始後、ここに現在のトップ判定が表示されます。
+          判定を実行すると、ここに現在のトップ判定が表示されます。
         </div>
 
         <div id="bars" class="bars"></div>
-      </section>
-
-      <!-- 2) 写真を選んで1回判定 -->
-      <section class="card">
-        <h2 class="speakable"><i class="fa-regular fa-image" style="color: var(--uguisu);"></i> 2) 写真を選んで1回判定</h2>
-        <p class="hint speakable">
-          カメラが使えない場合は、スマホで撮った写真をここで選んで判定できます。
-        </p>
-        <input id="imageInput" type="file" accept="image/*" class="hidden" />
-        <label for="imageInput" class="pukkuri-btn btn-choco" style="margin-top: 0;">
-          <i class="fa-solid fa-folder-open"></i> 写真を選ぶ・撮影する
-        </label>
-        <img id="preview" alt="プレビュー" class="preview-img hidden" />
-      </section>
-
-      <!-- 3) AI判定結果 -->
-      <section class="card">
-        <h2 class="speakable"><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--uguisu);"></i> 3) AI判定結果</h2>
-        <div id="status" class="status-pill speakable">AIモデル読み込み中…</div>
-        <div id="result" class="result speakable"></div>
-      </section>
-
-      <!-- 4) 観察ポイント -->
-      <section class="card">
-        <h2 class="speakable"><i class="fa-solid fa-magnifying-glass" style="color: var(--uguisu);"></i> 4) 観察ポイント</h2>
-        <div id="advice" class="advice-box speakable">
-          カメラ判定または写真判定をすると、観察ポイントが表示されます。
-        </div>
       </section>
 
       <footer class="foot-note">
@@ -1148,7 +1265,7 @@
         crowdModerate: 'やや混雑',
         crowdEmpty: '空いている',
         lensTitle: '🌸 さくらレンズ',
-        lensLead: 'カメラを桜に向けると、AI判定の割合がリアルタイムで変化します。ソメイヨシノとオオシマザクラのように似た桜は、角度や光によって判定が揺れるため、数秒間の変化を見ながら確認できます。',
+        lensLead: 'カメラで桜を撮影すると、そのままAIが品種を判定します。下のボタンから外部の判定ページを開くこともできます。',
         mapPageTitle: 'マップ・ルート',
         bestSpotTitle: 'ベスポジマップ',
         bestSpotDesc: 'いい写真が撮れるスポットを紹介',
@@ -1198,7 +1315,7 @@
         crowdModerate: 'Moderate',
         crowdEmpty: 'Not Crowded',
         lensTitle: '🌸 Sakura Lens',
-        lensLead: 'Point your camera at cherry blossoms to watch AI probability bars change in real time.',
+        lensLead: 'Take a photo of cherry blossoms to identify the variety immediately, or open the external page below.',
         mapPageTitle: 'Maps & Routes',
         bestSpotTitle: 'Best Photo Spots',
         bestSpotDesc: 'Recommended spots for great photos',
@@ -1248,7 +1365,7 @@
         crowdModerate: '略微拥挤',
         crowdEmpty: '空闲',
         lensTitle: '🌸 樱花镜头 (Sakura Lens)',
-        lensLead: '将相机对准樱花，AI识别比例会实时变化。相似品种受光线角度影响，可通过3秒连续判定确认。',
+        lensLead: '拍摄樱花照片即可直接进行AI品种识别，也可以点击下方按钮打开外部页面。',
         mapPageTitle: '地图与路线',
         bestSpotTitle: '最佳拍照点地图',
         bestSpotDesc: '介绍适合拍照的绝佳地点',
@@ -1298,7 +1415,7 @@
         crowdModerate: 'Hơi đông',
         crowdEmpty: 'Thoáng đãng',
         lensTitle: '🌸 Sakura Lens',
-        lensLead: 'Hướng camera vào hoa anh đào để xem tỷ lệ AI thay đổi trực tiếp và kiểm tra trong 3 giây.',
+        lensLead: 'Chụp ảnh hoa anh đào để AI nhận diện giống hoa ngay lập tức, hoặc mở trang bên ngoài ở nút dưới.',
         mapPageTitle: 'Bản đồ & Lộ trình',
         bestSpotTitle: 'Điểm chụp ảnh đẹp',
         bestSpotDesc: 'Giới thiệu các góc chụp ảnh lý tưởng',
@@ -1349,7 +1466,7 @@
     }
 
     // ==========================================
-    // 3. さくらレンズ（リアルタイムAI判定 + 3秒判定 + 写真1回判定）
+    // 3. さくらレンズ（リアルタイムAI判定 + 3秒判定 + 写真撮影・選択判定）
     // ==========================================
     const MODEL_BASE_URL = "https://kamofumiyoshi.com/tamagawa/mori/003/";
     let tmModel = null;
@@ -1366,8 +1483,10 @@
     const cameraVideo = document.getElementById('cameraVideo');
     const liveTopEl = document.getElementById('liveTop');
     const barsContainer = document.getElementById('bars');
+    const directPhotoInput = document.getElementById('directPhotoInput');
     const imageInput = document.getElementById('imageInput');
     const previewImg = document.getElementById('preview');
+    const resultSection = document.getElementById('resultSection');
     const statusEl = document.getElementById('status');
     const resultEl = document.getElementById('result');
     const adviceEl = document.getElementById('advice');
@@ -1415,7 +1534,7 @@
           MODEL_BASE_URL + "metadata.json"
         );
         maxPredictions = tmModel.getTotalClasses();
-        statusEl.textContent = "AIモデル準備完了！カメラまたは写真で判定できます。";
+        statusEl.textContent = "AIモデル準備完了！上のボタンから撮影して判定できます。";
         buildProbabilityBars(tmModel.getClassLabels());
       } catch (err) {
         console.error("モデル読み込みエラー:", err);
@@ -1510,6 +1629,50 @@
       }
     }
 
+    // 共通の画像ファイルAI判定処理
+    async function handleImageFileForAI(file, modeLabel) {
+      if (!file) return;
+
+      if (isRealtimeRunning) {
+        stopRealtimeCamera();
+      }
+
+      if (!tmModel) {
+        statusEl.textContent = "AIモデル読み込み中…";
+        await initSakuraLensModel();
+        if (!tmModel) return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        previewImg.onload = async () => {
+          statusEl.textContent = "撮影した写真をAIで判定中…";
+          const predictions = await tmModel.predict(previewImg);
+          const best = updateProbabilityBars(predictions);
+          statusEl.textContent = "AI判定が完了しました！";
+          renderFinalResult(best.className, best.probability, modeLabel);
+          resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        previewImg.src = ev.target.result;
+        previewImg.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 上のタップボタン：カメラ撮影してそのままAI判定
+    directPhotoInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      await handleImageFileForAI(file, "カメラ撮影AI判定結果");
+      e.target.value = "";
+    });
+
+    // サブ機能：アルバムから写真を選んでAI判定
+    imageInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      await handleImageFileForAI(file, "写真AI判定結果");
+      e.target.value = "";
+    });
+
     // リアルタイムカメラ開始
     startRealtimeBtn.addEventListener('click', async () => {
       if (!tmModel) {
@@ -1537,7 +1700,7 @@
         realtimeLoop();
       } catch (err) {
         console.error("カメラ起動エラー:", err);
-        statusEl.textContent = "カメラを起動できませんでした。ブラウザのカメラ許可を確認するか、下の「2) 写真を選んで1回判定」をご利用ください。";
+        statusEl.textContent = "カメラを起動できませんでした。ブラウザのカメラ許可を確認するか、上の「写真を撮ってAI判定」をご利用ください。";
       }
     });
 
@@ -1615,37 +1778,6 @@
         statusEl.textContent = `3秒間の平均判定が完了しました（${sampleCount}フレーム集計）。`;
         renderFinalResult(best.className, best.probability, "3秒間平均AI判定結果");
       }
-    });
-
-    // 2) 写真を選んで1回判定
-    imageInput.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      if (isRealtimeRunning) {
-        stopRealtimeCamera();
-      }
-
-      if (!tmModel) {
-        statusEl.textContent = "AIモデル読み込み中…";
-        await initSakuraLensModel();
-        if (!tmModel) return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        previewImg.src = ev.target.result;
-        previewImg.classList.remove('hidden');
-
-        previewImg.onload = async () => {
-          statusEl.textContent = "選択された写真をAIで判定中…";
-          const predictions = await tmModel.predict(previewImg);
-          const best = updateProbabilityBars(predictions);
-          statusEl.textContent = "写真の判定が完了しました！";
-          renderFinalResult(best.className, best.probability, "写真1回AI判定結果");
-        };
-      };
-      reader.readAsDataURL(file);
     });
 
     // ==========================================
@@ -1756,7 +1888,7 @@
 
     document.addEventListener('click', event => {
       if (!isTTSEnabled) return;
-      const target = event.target.closest('.speakable, button');
+      const target = event.target.closest('.speakable, button, label');
       if (target && target.id !== 'ttsToggleBtn') speakText(target.innerText);
     });
 
