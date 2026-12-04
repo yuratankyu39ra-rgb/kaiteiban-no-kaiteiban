@@ -201,31 +201,25 @@
     }
     .btn-blue:active:not(:disabled) { box-shadow: 0 0 0 #1e3a8a; }
 
-    .btn-stop {
-      background: #e5e7eb;
-      color: #374151;
-      box-shadow: 0 4px 0 #9ca3af;
-    }
-
     /* ==========================================
-       AI判定ページ専用：上下配置の大きなタップボタン
+       AI判定ページ専用：大きくした上下配置のタップボタン
        ========================================== */
     .big-action-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
     .big-tap-btn {
       width: 100%;
-      min-height: 92px;
-      padding: 16px 20px;
-      border-radius: 22px;
+      min-height: 106px;
+      padding: 18px 22px;
+      border-radius: 26px;
       border: 0;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       text-align: left;
       text-decoration: none;
       cursor: pointer;
@@ -239,7 +233,7 @@
     .big-tap-btn-top {
       background: linear-gradient(135deg, #ffb7c5 0%, #ff9eb2 100%);
       color: var(--choco);
-      box-shadow: 0 6px 0 var(--sakura-dark), 0 8px 16px rgba(224, 147, 163, 0.35);
+      box-shadow: 0 6px 0 var(--sakura-dark), 0 10px 18px rgba(224, 147, 163, 0.35);
     }
     .big-tap-btn-top:active {
       box-shadow: 0 1px 0 var(--sakura-dark), 0 2px 6px rgba(224, 147, 163, 0.35);
@@ -248,50 +242,51 @@
     .big-tap-btn-bottom {
       background: linear-gradient(135deg, #8C9E5E 0%, #788a4d 100%);
       color: #fff;
-      box-shadow: 0 6px 0 var(--uguisu-shadow), 0 8px 16px rgba(107, 122, 72, 0.3);
+      box-shadow: 0 6px 0 var(--uguisu-shadow), 0 10px 18px rgba(107, 122, 72, 0.3);
     }
     .big-tap-btn-bottom:active {
       box-shadow: 0 1px 0 var(--uguisu-shadow), 0 2px 6px rgba(107, 122, 72, 0.3);
     }
 
     .big-tap-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
     }
 
     .big-tap-btn-top .big-tap-icon {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.92);
       color: #c95875;
     }
 
     .big-tap-btn-bottom .big-tap-icon {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.25);
       color: #fff;
     }
 
     .big-tap-text {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       flex: 1;
     }
 
     .big-tap-title {
       font-family: "Kaisei Decol", serif;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
       line-height: 1.3;
     }
 
     .big-tap-sub {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
-      opacity: 0.9;
+      opacity: 0.92;
       line-height: 1.4;
     }
 
@@ -394,116 +389,6 @@
       line-height: 1.55;
       margin: 0;
       color: #5c3d28;
-    }
-
-    .hint {
-      font-size: 13px;
-      color: #6b5344;
-      margin-bottom: 12px;
-      line-height: 1.5;
-    }
-
-    .button-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .button-row-half {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 8px;
-    }
-    .button-row .pukkuri-btn {
-      margin-top: 0;
-    }
-
-    .camera-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #1f1610;
-      border-radius: 14px;
-      overflow: hidden;
-      margin: 12px 0;
-      border: 2px solid var(--sakura);
-    }
-    .camera-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .camera-guide {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(74, 46, 27, 0.78);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 14px;
-      border-radius: 9999px;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-    .camera-reticle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 56%;
-      height: 56%;
-      transform: translate(-50%, -56%);
-      border: 2px dashed rgba(255, 183, 197, 0.85);
-      border-radius: 18px;
-      pointer-events: none;
-    }
-
-    .live-top {
-      background: var(--sakura-light);
-      border: 1px solid var(--sakura);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 12px;
-      color: var(--choco);
-    }
-
-    .bars {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .bar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .bar-label-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .bar-track {
-      width: 100%;
-      height: 12px;
-      background: #f0e8ea;
-      border-radius: 9999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--sakura) 0%, #e06d88 100%);
-      border-radius: 9999px;
-      transition: width 0.12s linear;
-    }
-    .bar-row.is-top .bar-fill {
-      background: linear-gradient(90deg, #8C9E5E 0%, #6b7a48 100%);
     }
 
     .preview-img {
@@ -854,7 +739,7 @@
         <div id="treeInfo" class="speakable" style="font-size: 14px;"></div>
       </section>
 
-      <!-- 上下配置の大きなタップボタン -->
+      <!-- 大きくしてかわいいアイコンになった上下配置のタップボタン -->
       <section class="big-action-stack" aria-label="AI判定アクション">
         <!-- カメラ撮影用 hidden input -->
         <input id="directPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
@@ -862,10 +747,11 @@
         <!-- 上のタップボタン：写真を撮ってそのままAI判定 -->
         <label for="directPhotoInput" class="big-tap-btn big-tap-btn-top" role="button" tabindex="0">
           <span class="big-tap-icon" aria-hidden="true">
-            <!-- シンプルなカメラアイコン -->
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- かわいいカメラ＆キラキラ風アイコン -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
               <circle cx="12" cy="13" r="4"></circle>
+              <path d="M17 9h.01"></path>
             </svg>
           </span>
           <span class="big-tap-text">
@@ -877,11 +763,11 @@
         <!-- 下のタップボタン：指定リンクへ移動 -->
         <a href="https://kamofumiyoshi.com/tamagawa/mori/003/" target="_blank" rel="noopener noreferrer" class="big-tap-btn big-tap-btn-bottom">
           <span class="big-tap-icon" aria-hidden="true">
-            <!-- シンプルな外部リンクアイコン -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- かわいいポップな飛び出し・リンクアイコン -->
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6"></path>
+              <path d="M10 14L21 3"></path>
               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
             </svg>
           </span>
           <span class="big-tap-text">
@@ -891,7 +777,7 @@
         </a>
       </section>
 
-      <!-- 撮影プレビュー＆AI判定結果（撮影後に自動スクロール表示） -->
+      <!-- 撮影プレビュー＆AI判定結果 -->
       <section id="resultSection" class="card">
         <h2 class="speakable"><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--uguisu);"></i> AI判定結果</h2>
         <div id="status" class="status-pill speakable">AIモデル読み込み中…</div>
@@ -905,46 +791,6 @@
         <div id="advice" class="advice-box speakable">
           上のボタンから写真を撮影すると、判定結果と観察ポイントが表示されます。
         </div>
-      </section>
-
-      <!-- リアルタイムAI判定＆アルバム選択（サブ機能） -->
-      <section class="card">
-        <h2 class="speakable"><i class="fa-solid fa-video" style="color: var(--uguisu);"></i> リアルタイムAI判定・アルバム選択</h2>
-        <p class="hint speakable">
-          動画でリアルタイムに割合を確認したり、端末に保存済みの写真を選んで判定することもできます。
-        </p>
-
-        <div class="button-row">
-          <button id="startRealtimeBtn" type="button" class="pukkuri-btn">
-            <i class="fa-solid fa-play"></i> リアルタイム判定開始
-          </button>
-          <div class="button-row-half">
-            <button id="stopRealtimeBtn" type="button" class="pukkuri-btn btn-stop" disabled>
-              <i class="fa-solid fa-stop"></i> 停止
-            </button>
-            <button id="judge3SecBtn" type="button" class="pukkuri-btn btn-uguisu" disabled>
-              <i class="fa-solid fa-stopwatch"></i> 3秒平均判定
-            </button>
-          </div>
-          <input id="imageInput" type="file" accept="image/*" class="hidden" />
-          <label for="imageInput" class="pukkuri-btn btn-choco">
-            <i class="fa-solid fa-folder-open"></i> 保存済み写真から選ぶ
-          </label>
-        </div>
-
-        <div id="cameraBox" class="camera-box hidden">
-          <video id="cameraVideo" autoplay playsinline muted></video>
-          <div class="camera-reticle"></div>
-          <div class="camera-guide">花を中央に大きく入れてください</div>
-        </div>
-
-        <canvas id="cameraCanvas" class="hidden"></canvas>
-
-        <div id="liveTop" class="live-top speakable">
-          判定を実行すると、ここに現在のトップ判定が表示されます。
-        </div>
-
-        <div id="bars" class="bars"></div>
       </section>
 
       <footer class="foot-note">
@@ -1452,12 +1298,9 @@
     let isTTSEnabled = false;
 
     // ==========================================
-    // 2. タブ切り替え（カメラ自動停止対応）
+    // 2. タブ切り替え
     // ==========================================
     function switchTab(tabName) {
-      if (tabName !== 'identify' && isRealtimeRunning) {
-        stopRealtimeCamera();
-      }
       document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
       document.getElementById('page-' + tabName).classList.add('active');
       document.querySelectorAll('.tab-item').forEach(tab => tab.classList.remove('active'));
@@ -1466,25 +1309,13 @@
     }
 
     // ==========================================
-    // 3. さくらレンズ（リアルタイムAI判定 + 3秒判定 + 写真撮影・選択判定）
+    // 3. さくらレンズ（写真撮影からのAI判定）
     // ==========================================
     const MODEL_BASE_URL = "https://kamofumiyoshi.com/tamagawa/mori/003/";
     let tmModel = null;
     let maxPredictions = 0;
-    let mediaStream = null;
-    let isRealtimeRunning = false;
-    let animFrameId = null;
-    let is3SecJudging = false;
 
-    const startRealtimeBtn = document.getElementById('startRealtimeBtn');
-    const stopRealtimeBtn = document.getElementById('stopRealtimeBtn');
-    const judge3SecBtn = document.getElementById('judge3SecBtn');
-    const cameraBox = document.getElementById('cameraBox');
-    const cameraVideo = document.getElementById('cameraVideo');
-    const liveTopEl = document.getElementById('liveTop');
-    const barsContainer = document.getElementById('bars');
     const directPhotoInput = document.getElementById('directPhotoInput');
-    const imageInput = document.getElementById('imageInput');
     const previewImg = document.getElementById('preview');
     const resultSection = document.getElementById('resultSection');
     const statusEl = document.getElementById('status');
@@ -1535,58 +1366,10 @@
         );
         maxPredictions = tmModel.getTotalClasses();
         statusEl.textContent = "AIモデル準備完了！上のボタンから撮影して判定できます。";
-        buildProbabilityBars(tmModel.getClassLabels());
       } catch (err) {
         console.error("モデル読み込みエラー:", err);
         statusEl.textContent = "モデルの読み込みに失敗しました。通信環境を確認してください。";
       }
-    }
-
-    // 判定率バーのDOM構築
-    function buildProbabilityBars(labels) {
-      barsContainer.innerHTML = "";
-      labels.forEach((label, idx) => {
-        const row = document.createElement('div');
-        row.className = 'bar-row';
-        row.id = `bar-row-${idx}`;
-        row.innerHTML = `
-          <div class="bar-label-row">
-            <span class="bar-name">${escapeHtml(label)}</span>
-            <span class="bar-pct" id="bar-pct-${idx}">0%</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="bar-fill-${idx}"></div>
-          </div>
-        `;
-        barsContainer.appendChild(row);
-      });
-    }
-
-    // 判定率バーの更新
-    function updateProbabilityBars(predictions) {
-      let topIdx = 0;
-      for (let i = 1; i < predictions.length; i++) {
-        if (predictions[i].probability > predictions[topIdx].probability) {
-          topIdx = i;
-        }
-      }
-
-      predictions.forEach((pred, idx) => {
-        const pct = (pred.probability * 100).toFixed(1);
-        const fillEl = document.getElementById(`bar-fill-${idx}`);
-        const pctEl = document.getElementById(`bar-pct-${idx}`);
-        const rowEl = document.getElementById(`bar-row-${idx}`);
-        if (fillEl) fillEl.style.width = `${pct}%`;
-        if (pctEl) pctEl.textContent = `${pct}%`;
-        if (rowEl) rowEl.classList.toggle('is-top', idx === topIdx);
-      });
-
-      const topPred = predictions[topIdx];
-      const topPct = (topPred.probability * 100).toFixed(1);
-      if (!is3SecJudging) {
-        liveTopEl.innerHTML = `現在のトップ判定：<span style="color:#c95875;">${escapeHtml(topPred.className)}</span>（${topPct}%）`;
-      }
-      return topPred;
     }
 
     // 品種ごとの観察ポイント生成
@@ -1629,13 +1412,9 @@
       }
     }
 
-    // 共通の画像ファイルAI判定処理
+    // 写真撮影・選択時のAI判定処理
     async function handleImageFileForAI(file, modeLabel) {
       if (!file) return;
-
-      if (isRealtimeRunning) {
-        stopRealtimeCamera();
-      }
 
       if (!tmModel) {
         statusEl.textContent = "AIモデル読み込み中…";
@@ -1648,9 +1427,16 @@
         previewImg.onload = async () => {
           statusEl.textContent = "撮影した写真をAIで判定中…";
           const predictions = await tmModel.predict(previewImg);
-          const best = updateProbabilityBars(predictions);
+          
+          let topPred = predictions[0];
+          for (let i = 1; i < predictions.length; i++) {
+            if (predictions[i].probability > topPred.probability) {
+              topPred = predictions[i];
+            }
+          }
+
           statusEl.textContent = "AI判定が完了しました！";
-          renderFinalResult(best.className, best.probability, modeLabel);
+          renderFinalResult(topPred.className, topPred.probability, modeLabel);
           resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         };
         previewImg.src = ev.target.result;
@@ -1664,120 +1450,6 @@
       const file = e.target.files && e.target.files[0];
       await handleImageFileForAI(file, "カメラ撮影AI判定結果");
       e.target.value = "";
-    });
-
-    // サブ機能：アルバムから写真を選んでAI判定
-    imageInput.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      await handleImageFileForAI(file, "写真AI判定結果");
-      e.target.value = "";
-    });
-
-    // リアルタイムカメラ開始
-    startRealtimeBtn.addEventListener('click', async () => {
-      if (!tmModel) {
-        statusEl.textContent = "AIモデルを読み込み中です。少々お待ちください…";
-        await initSakuraLensModel();
-        if (!tmModel) return;
-      }
-
-      try {
-        statusEl.textContent = "カメラを起動しています…";
-        mediaStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
-          audio: false
-        });
-        cameraVideo.srcObject = mediaStream;
-        await cameraVideo.play();
-
-        cameraBox.classList.remove('hidden');
-        isRealtimeRunning = true;
-        startRealtimeBtn.disabled = true;
-        stopRealtimeBtn.disabled = false;
-        judge3SecBtn.disabled = false;
-        statusEl.textContent = "リアルタイム判定中… 花を画面中央に入れてください。";
-
-        realtimeLoop();
-      } catch (err) {
-        console.error("カメラ起動エラー:", err);
-        statusEl.textContent = "カメラを起動できませんでした。ブラウザのカメラ許可を確認するか、上の「写真を撮ってAI判定」をご利用ください。";
-      }
-    });
-
-    // リアルタイム推論ループ
-    async function realtimeLoop() {
-      if (!isRealtimeRunning) return;
-      if (cameraVideo.readyState >= 2 && tmModel) {
-        const predictions = await tmModel.predict(cameraVideo);
-        updateProbabilityBars(predictions);
-      }
-      animFrameId = requestAnimationFrame(realtimeLoop);
-    }
-
-    // リアルタイムカメラ停止
-    function stopRealtimeCamera() {
-      isRealtimeRunning = false;
-      is3SecJudging = false;
-      if (animFrameId) {
-        cancelAnimationFrame(animFrameId);
-        animFrameId = null;
-      }
-      if (mediaStream) {
-        mediaStream.getTracks().forEach(track => track.stop());
-        mediaStream = null;
-      }
-      cameraVideo.srcObject = null;
-      cameraBox.classList.add('hidden');
-      startRealtimeBtn.disabled = false;
-      stopRealtimeBtn.disabled = true;
-      judge3SecBtn.disabled = true;
-      statusEl.textContent = "カメラを停止しました。";
-    }
-
-    stopRealtimeBtn.addEventListener('click', stopRealtimeCamera);
-
-    // 3秒間連続サンプリング平均判定
-    judge3SecBtn.addEventListener('click', async () => {
-      if (!isRealtimeRunning || !tmModel || is3SecJudging) return;
-
-      is3SecJudging = true;
-      judge3SecBtn.disabled = true;
-      const durationMs = 3000;
-      const startTime = performance.now();
-      const sumProbs = new Array(maxPredictions).fill(0);
-      const classNames = tmModel.getClassLabels();
-      let sampleCount = 0;
-
-      statusEl.textContent = "3秒間の判定データを集計中… そのままお待ちください。";
-
-      while (isRealtimeRunning && performance.now() - startTime < durationMs) {
-        const elapsed = performance.now() - startTime;
-        const remainSec = Math.max(0.1, (durationMs - elapsed) / 1000).toFixed(1);
-        liveTopEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 3秒判定計測中… 残り <strong>${remainSec}秒</strong>`;
-
-        if (cameraVideo.readyState >= 2) {
-          const preds = await tmModel.predict(cameraVideo);
-          preds.forEach((p, idx) => {
-            sumProbs[idx] += p.probability;
-          });
-          sampleCount++;
-        }
-        await new Promise(r => setTimeout(r, 120));
-      }
-
-      is3SecJudging = false;
-      if (isRealtimeRunning) judge3SecBtn.disabled = false;
-
-      if (sampleCount > 0) {
-        const avgPredictions = classNames.map((name, idx) => ({
-          className: name,
-          probability: sumProbs[idx] / sampleCount
-        }));
-
-        const best = updateProbabilityBars(avgPredictions);
-        statusEl.textContent = `3秒間の平均判定が完了しました（${sampleCount}フレーム集計）。`;
-        renderFinalResult(best.className, best.probability, "3秒間平均AI判定結果");
-      }
     });
 
     // ==========================================
