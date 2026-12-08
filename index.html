@@ -123,6 +123,60 @@
       margin: 4px 0 14px;
     }
 
+    /* ホーム：独立した大きなウェルカムバナー */
+    .hero-welcome-banner {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      padding: 24px 18px 22px;
+      border-radius: 26px;
+      border: 2.5px solid #e68ca0;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.85) 0%, transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(255, 232, 238, 0.9) 0%, transparent 42%),
+        linear-gradient(155deg, #fff5f8 0%, #ffdbe4 52%, #ffc4d2 100%);
+      box-shadow: 0 6px 0 #d98296, 0 10px 20px rgba(217, 130, 150, 0.28);
+      text-align: center;
+    }
+
+    .hero-welcome-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      margin-bottom: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #e68ca0;
+      color: #b84a66;
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-welcome-title {
+      margin: 0;
+      font-family: "Kaisei Decol", "Zen Maru Gothic", serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.03em;
+      color: #4a2e1b;
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.95),
+        0 4px 10px rgba(184, 74, 102, 0.22);
+    }
+
+    .hero-welcome-flourish {
+      margin-top: 8px;
+      font-family: "Zen Maru Gothic", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #8c3b50;
+      letter-spacing: 0.14em;
+    }
+
     /* カード */
     .card {
       margin-bottom: 16px;
@@ -774,8 +828,18 @@
 
     <!-- 1. ホーム -->
     <main id="page-home" class="page active">
+      <!-- 独立した大きなウェルカムバナー -->
+      <div class="hero-welcome-banner">
+        <div class="hero-welcome-ribbon">
+          <i class="fa-solid fa-seedling" style="color: var(--sakura-green);"></i>
+          <span>MORI SAKURA NAVI</span>
+        </div>
+        <h2 class="hero-welcome-title speakable" data-i18n="welcomeTitle">ようこそ！桜アプリへ！</h2>
+        <div class="hero-welcome-flourish" aria-hidden="true">✿ ❀ ✿</div>
+      </div>
+
+      <!-- ガイド案内カード -->
       <section class="card card-sakura">
-        <h2 class="speakable" data-i18n="welcomeTitle">ようこそ！森町の桜ガイドへ</h2>
         <p class="speakable" data-i18n="welcomeDesc">QRコードを読み込んでいただきありがとうございます。森町の桜の見どころ案内や、カメラで撮影した桜の品種をAIで調べることができます。</p>
       </section>
 
@@ -1136,7 +1200,6 @@
         <!-- 左：5号線（セブンイレブン 渡島森店） -->
         <a href="https://www.google.com/maps/dir/?api=1&destination=セブンイレブン+渡島森店+北海道森町&dir_action=navigate" target="_blank" rel="noopener noreferrer" class="convenience-btn">
           <div class="convenience-icon-wrap" aria-hidden="true">
-            <!-- セブンイレブン風ロゴマーク（3本ストライプ + 7） -->
             <svg width="56" height="44" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="2" y="3" width="60" height="4.5" rx="2" fill="#e65100"/>
               <rect x="2" y="10" width="60" height="4.5" rx="2" fill="#fff"/>
@@ -1145,7 +1208,6 @@
               <path d="M21 25H44L29 45H22.5L36.5 29.5H21V25Z" fill="#e65100"/>
               <path d="M21 25H44L41.5 28H21V25Z" fill="#008060"/>
             </svg>
-            <!-- 5号線（道路・ルート）アイコン -->
             <span class="convenience-sub-icon">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 19L10 5"></path>
@@ -1163,7 +1225,6 @@
         <!-- 右：森駅前（セブンイレブン 渡島森本町店） -->
         <a href="https://www.google.com/maps/dir/?api=1&destination=セブンイレブン+渡島森本町店+北海道森町&dir_action=navigate" target="_blank" rel="noopener noreferrer" class="convenience-btn">
           <div class="convenience-icon-wrap" aria-hidden="true">
-            <!-- セブンイレブン風ロゴマーク（3本ストライプ + 7） -->
             <svg width="56" height="44" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="2" y="3" width="60" height="4.5" rx="2" fill="#e65100"/>
               <rect x="2" y="10" width="60" height="4.5" rx="2" fill="#fff"/>
@@ -1172,7 +1233,6 @@
               <path d="M21 25H44L29 45H22.5L36.5 29.5H21V25Z" fill="#e65100"/>
               <path d="M21 25H44L41.5 28H21V25Z" fill="#008060"/>
             </svg>
-            <!-- 森駅前（電車・駅）アイコン -->
             <span class="convenience-sub-icon">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="6" y="3" width="12" height="13" rx="2"></rect>
@@ -1255,7 +1315,7 @@
       ja: {
         appTitle: '森町 お花見ナビ',
         settingsBtn: '設定',
-        welcomeTitle: 'ようこそ！森町の桜ガイドへ',
+        welcomeTitle: 'ようこそ！桜アプリへ！',
         welcomeDesc: 'QRコードを読み込んでいただきありがとうございます。森町の桜の見どころ案内や、カメラで撮影した桜の品種をAIで調べることができます。',
         forecastTitle: '✿ 今年の開花予想 ✿',
         forecastStatus: '平年より早め！',
@@ -1305,7 +1365,7 @@
       en: {
         appTitle: 'Mori Sakura Navi',
         settingsBtn: 'Settings',
-        welcomeTitle: 'Welcome to Mori Town Sakura Guide',
+        welcomeTitle: 'Welcome to Sakura App!',
         welcomeDesc: 'Thank you for scanning the QR code. Explore local cherry blossom spots and identify varieties with AI.',
         forecastTitle: '✿ Bloom Forecast ✿',
         forecastStatus: 'Earlier than usual!',
@@ -1355,7 +1415,7 @@
       zh: {
         appTitle: '森町赏樱导航',
         settingsBtn: '设置',
-        welcomeTitle: '欢迎使用森町樱花指南',
+        welcomeTitle: '欢迎来到樱花应用！',
         welcomeDesc: '感谢您扫描二维码。您可以浏览赏樱地点，并使用AI识别樱花品种。',
         forecastTitle: '✿ 今年开花预测 ✿',
         forecastStatus: '比往年更早！',
@@ -1405,7 +1465,7 @@
       vi: {
         appTitle: 'Cẩm nang Sakura Mori',
         settingsBtn: 'Cài đặt',
-        welcomeTitle: 'Chào mừng đến với Cẩm nang Hoa Anh Đào',
+        welcomeTitle: 'Chào mừng đến với Ứng dụng Sakura!',
         welcomeDesc: 'Cảm ơn bạn đã quét mã QR. Khám phá các điểm ngắm hoa và nhận diện giống hoa bằng AI.',
         forecastTitle: '✿ Dự báo hoa nở ✿',
         forecastStatus: 'Sớm hơn mọi năm!',
