@@ -579,6 +579,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      text-decoration: none;
+      color: var(--choco);
+      width: 100%;
+      text-align: left;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
+    }
+    .shop-card:hover {
+      border-color: var(--sakura-dark);
+    }
+    .shop-card:active {
+      transform: translateY(2px);
+    }
+    button.shop-card {
+      cursor: pointer;
+      font-family: "Zen Maru Gothic", sans-serif;
     }
     .shop-tag {
       color: #fff;
@@ -586,6 +601,78 @@
       padding: 2px 8px;
       border-radius: 6px;
       font-weight: 700;
+    }
+
+    /* コンビニ選択ページ（2ボタン横並び） */
+    .convenience-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+      margin-bottom: 18px;
+    }
+    .convenience-btn {
+      background: #fff;
+      border: 2px solid #60a5fa;
+      border-radius: 18px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--choco);
+      box-shadow: 0 4px 0 #93c5fd, 0 5px 10px rgba(74, 46, 27, 0.08);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      text-align: center;
+      min-height: 170px;
+    }
+    .convenience-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 #93c5fd, 0 1px 3px rgba(74, 46, 27, 0.08);
+    }
+    .convenience-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #eff6ff;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .convenience-badge-icon {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #2563eb;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+    .convenience-store-name {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    .convenience-spot-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 3px 10px;
+      border-radius: 9999px;
+    }
+    .convenience-map-hint {
+      font-size: 11px;
+      color: #666;
     }
 
     /* モーダル */
@@ -747,7 +834,6 @@
         <!-- 上のタップボタン：写真でレンズる -->
         <label for="directPhotoInput" class="big-tap-btn big-tap-btn-top" role="button" tabindex="0">
           <span class="big-tap-icon" aria-hidden="true">
-            <!-- かわいいカメラ＆キラキラ風アイコン -->
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
               <circle cx="12" cy="13" r="4"></circle>
@@ -763,7 +849,6 @@
         <!-- 下のタップボタン：指定リンクへ移動 -->
         <a href="https://kamofumiyoshi.com/tamagawa/mori/003/" target="_blank" rel="noopener noreferrer" class="big-tap-btn big-tap-btn-bottom">
           <span class="big-tap-icon" aria-hidden="true">
-            <!-- かわいいポップな飛び出し・リンクアイコン -->
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M15 3h6v6"></path>
               <path d="M10 14L21 3"></path>
@@ -968,7 +1053,7 @@
         お花見の前後におすすめのお店
       </p>
 
-      <div class="shop-card">
+      <a href="https://www.konbumonaka.com/" target="_blank" rel="noopener noreferrer" class="shop-card">
         <div>
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
             <span class="shop-tag" style="background: #e06d88;">スイーツ</span>
@@ -977,31 +1062,31 @@
           <p class="speakable" style="font-size: 13px; color: #666;">美味しい和菓子やお団子でお花見にぴったり。</p>
         </div>
         <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
-      </div>
+      </a>
 
-      <div class="shop-card">
+      <button type="button" class="shop-card" onclick="openConveniencePage()">
         <div>
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
             <span class="shop-tag" style="background: #60a5fa;">小売</span>
             <strong class="speakable">コンビニエンスストア</strong>
           </div>
-          <p class="speakable" style="font-size: 13px; color: #666;">飲み物やちょっとした買い出しに。</p>
+          <p class="speakable" style="font-size: 13px; color: #666;">飲み物やちょっとした買い出しに。（5号線・森駅前を選択）</p>
         </div>
         <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
-      </div>
+      </button>
 
-      <div class="shop-card">
+      <a href="https://tabelog.com/hokkaido/A0105/A010502/1034166/" target="_blank" rel="noopener noreferrer" class="shop-card">
         <div>
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
             <span class="shop-tag" style="background: var(--uguisu);">カフェ・飲食</span>
-            <strong class="speakable">森カフェ</strong>
+            <strong class="speakable">森のカフェ</strong>
           </div>
           <p class="speakable" style="font-size: 13px; color: #666;">コーヒーと軽食で一休み。</p>
         </div>
         <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
-      </div>
+      </a>
 
-      <div class="shop-card">
+      <a href="https://tabelog.com/hokkaido/A0105/A010502/1076483/" target="_blank" rel="noopener noreferrer" class="shop-card">
         <div>
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
             <span class="shop-tag" style="background: #fb923c;">飲食</span>
@@ -1010,9 +1095,9 @@
           <p class="speakable" style="font-size: 13px; color: #666;">地元で愛されるお食事処。</p>
         </div>
         <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
-      </div>
+      </a>
 
-      <div class="shop-card">
+      <a href="https://tabelog.com/hokkaido/A0105/A010502/1074064/" target="_blank" rel="noopener noreferrer" class="shop-card">
         <div>
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
             <span class="shop-tag" style="background: #e06d88;">スイーツ</span>
@@ -1021,9 +1106,9 @@
           <p class="speakable" style="font-size: 13px; color: #666;">デザートにおすすめ。</p>
         </div>
         <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
-      </div>
+      </a>
 
-      <div class="shop-card">
+      <a href="https://tabelog.com/hokkaido/A0105/A010502/1085894/" target="_blank" rel="noopener noreferrer" class="shop-card">
         <div>
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
             <span class="shop-tag" style="background: #fb923c;">飲食</span>
@@ -1032,7 +1117,73 @@
           <p class="speakable" style="font-size: 13px; color: #666;">しっかりとしたお食事はこちらで。</p>
         </div>
         <i class="fa-solid fa-chevron-right" style="color: #ccc;"></i>
+      </a>
+    </main>
+
+    <!-- 7. コンビニ選択ページ（セブンイレブン 5号線 / 森駅前） -->
+    <main id="page-convenience" class="page">
+      <h2 class="page-title speakable">
+        <i class="fa-solid fa-store" style="color: #2563eb;"></i> セブンイレブンを選ぶ
+      </h2>
+      <p class="speakable" style="text-align: center; font-size: 14px; margin-bottom: 14px;">
+        北海道森町の行きたい店舗をタップするとGoogleマップが開きます。
+      </p>
+
+      <div class="convenience-row">
+        <!-- 左：5号線 -->
+        <a href="https://www.google.com/maps/search/?api=1&query=セブンイレブン+北海道森町+国道5号" target="_blank" rel="noopener noreferrer" class="convenience-btn">
+          <div class="convenience-icon-wrap" aria-hidden="true">
+            <!-- シンプルなコンビニ店舗アイコン -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l2-5h14l2 5"></path>
+              <path d="M4 9h16v11H4z"></path>
+              <path d="M9 20v-6h6v6"></path>
+            </svg>
+            <!-- 5号線（道路・ルート）バッジアイコン -->
+            <span class="convenience-badge-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19L10 5"></path>
+                <path d="M14 19L20 5"></path>
+                <path d="M12 7v2"></path>
+                <path d="M12 13v2"></path>
+              </svg>
+            </span>
+          </div>
+          <div class="convenience-store-name">セブンイレブン</div>
+          <div class="convenience-spot-label">5号線</div>
+          <div class="convenience-map-hint">Googleマップへ</div>
+        </a>
+
+        <!-- 右：森駅前 -->
+        <a href="https://www.google.com/maps/search/?api=1&query=セブンイレブン+森駅前+北海道森町" target="_blank" rel="noopener noreferrer" class="convenience-btn">
+          <div class="convenience-icon-wrap" aria-hidden="true">
+            <!-- シンプルなコンビニ店舗アイコン -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l2-5h14l2 5"></path>
+              <path d="M4 9h16v11H4z"></path>
+              <path d="M9 20v-6h6v6"></path>
+            </svg>
+            <!-- 森駅前（電車・駅）バッジアイコン -->
+            <span class="convenience-badge-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="3" width="12" height="13" rx="2"></rect>
+                <path d="M6 11h12"></path>
+                <circle cx="9.5" cy="14" r="1"></circle>
+                <circle cx="14.5" cy="14" r="1"></circle>
+                <path d="M8 19l-2 2"></path>
+                <path d="M16 19l2 2"></path>
+              </svg>
+            </span>
+          </div>
+          <div class="convenience-store-name">セブンイレブン</div>
+          <div class="convenience-spot-label">森駅前</div>
+          <div class="convenience-map-hint">Googleマップへ</div>
+        </a>
       </div>
+
+      <button type="button" class="pukkuri-btn btn-choco" onclick="switchTab('info')">
+        <i class="fa-solid fa-arrow-left"></i> 近隣情報に戻る
+      </button>
     </main>
 
     <!-- ボトムナビゲーション -->
@@ -1302,9 +1453,20 @@
     // ==========================================
     function switchTab(tabName) {
       document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
-      document.getElementById('page-' + tabName).classList.add('active');
+      const targetPage = document.getElementById('page-' + tabName);
+      if (targetPage) targetPage.classList.add('active');
+
       document.querySelectorAll('.tab-item').forEach(tab => tab.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
+      const activeTab = document.getElementById('tab-' + tabName);
+      if (activeTab) activeTab.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function openConveniencePage() {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById('page-convenience').classList.add('active');
+      document.querySelectorAll('.tab-item').forEach(tab => tab.classList.remove('active'));
+      document.getElementById('tab-info').classList.add('active');
       window.scrollTo(0, 0);
     }
 
@@ -1322,7 +1484,6 @@
     const resultEl = document.getElementById('result');
     const adviceEl = document.getElementById('advice');
 
-    // QRコードURLパラメータ対応（例: ?tree=oniushi）
     function checkTreeQueryParam() {
       const params = new URLSearchParams(window.location.search);
       const treeId = params.get('tree');
@@ -1356,7 +1517,6 @@
       }
     }
 
-    // Teachable Machineモデルの初期ロード
     async function initSakuraLensModel() {
       try {
         statusEl.textContent = "AIモデル読み込み中…";
@@ -1372,7 +1532,6 @@
       }
     }
 
-    // 品種ごとの観察ポイント生成
     function getSakuraAdvice(className) {
       if (className.includes("ソメイヨシノ")) {
         return "【観察ポイント：ソメイヨシノ】\n・花が咲くときは葉がまだ出ておらず、木全体が淡いピンク色に染まります。\n・花びらの色は咲き始めは淡紅色で、満開に近づくと白っぽくなります。\n・がく筒（花の付け根）に細かい毛がたくさん生えているのが特徴です。";
@@ -1393,7 +1552,6 @@
       }
     }
 
-    // 確定結果の表示
     function renderFinalResult(className, probability, modeLabel) {
       const pct = (probability * 100).toFixed(1);
       const adviceText = getSakuraAdvice(className);
@@ -1412,7 +1570,6 @@
       }
     }
 
-    // 写真撮影・選択時のAI判定処理
     async function handleImageFileForAI(file, modeLabel) {
       if (!file) return;
 
@@ -1427,7 +1584,7 @@
         previewImg.onload = async () => {
           statusEl.textContent = "撮影した写真をAIで判定中…";
           const predictions = await tmModel.predict(previewImg);
-          
+
           let topPred = predictions[0];
           for (let i = 1; i < predictions.length; i++) {
             if (predictions[i].probability > topPred.probability) {
@@ -1445,7 +1602,6 @@
       reader.readAsDataURL(file);
     }
 
-    // 上のタップボタン：カメラ撮影してそのままAI判定
     directPhotoInput.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       await handleImageFileForAI(file, "カメラ撮影AI判定結果");
@@ -1589,7 +1745,6 @@
       speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
     }
 
-    // 初期化実行
     window.addEventListener('DOMContentLoaded', () => {
       checkTreeQueryParam();
       initSakuraLensModel();
