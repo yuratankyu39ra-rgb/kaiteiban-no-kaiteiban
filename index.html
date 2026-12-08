@@ -613,66 +613,69 @@
     }
     .convenience-btn {
       background: #fff;
-      border: 2px solid #60a5fa;
+      border: 2px solid #008060;
       border-radius: 18px;
-      padding: 16px 10px;
+      padding: 14px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       text-decoration: none;
       color: var(--choco);
-      box-shadow: 0 4px 0 #93c5fd, 0 5px 10px rgba(74, 46, 27, 0.08);
+      box-shadow: 0 4px 0 #e65100, 0 5px 10px rgba(74, 46, 27, 0.08);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
       text-align: center;
-      min-height: 170px;
+      min-height: 182px;
     }
     .convenience-btn:active {
       transform: translateY(4px);
-      box-shadow: 0 0 0 #93c5fd, 0 1px 3px rgba(74, 46, 27, 0.08);
+      box-shadow: 0 0 0 #e65100, 0 1px 3px rgba(74, 46, 27, 0.08);
     }
     .convenience-icon-wrap {
-      width: 56px;
+      width: 66px;
       height: 56px;
-      border-radius: 16px;
-      background: #eff6ff;
-      color: #2563eb;
+      border-radius: 14px;
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      padding: 4px;
     }
-    .convenience-badge-icon {
+    .convenience-sub-icon {
       position: absolute;
-      right: -6px;
-      bottom: -6px;
-      width: 26px;
-      height: 26px;
+      right: -7px;
+      bottom: -7px;
+      width: 28px;
+      height: 28px;
       border-radius: 9999px;
-      background: #2563eb;
+      background: #008060;
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 2px solid #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
     }
     .convenience-store-name {
       font-weight: 700;
-      font-size: 14px;
-      line-height: 1.3;
+      font-size: 13px;
+      line-height: 1.25;
     }
     .convenience-spot-label {
       font-size: 13px;
       font-weight: 700;
-      color: #1d4ed8;
-      background: #dbeafe;
+      color: #fff;
+      background: #e65100;
       padding: 3px 10px;
       border-radius: 9999px;
     }
     .convenience-map-hint {
       font-size: 11px;
-      color: #666;
+      font-weight: 700;
+      color: #008060;
     }
 
     /* モーダル */
@@ -1120,28 +1123,31 @@
       </a>
     </main>
 
-    <!-- 7. コンビニ選択ページ（セブンイレブン 5号線 / 森駅前） -->
+    <!-- 7. コンビニ選択ページ（セブンイレブン 渡島森店 / 渡島森本町店） -->
     <main id="page-convenience" class="page">
       <h2 class="page-title speakable">
-        <i class="fa-solid fa-store" style="color: #2563eb;"></i> セブンイレブンを選ぶ
+        <i class="fa-solid fa-store" style="color: #008060;"></i> セブンイレブンを選ぶ
       </h2>
       <p class="speakable" style="text-align: center; font-size: 14px; margin-bottom: 14px;">
-        北海道森町の行きたい店舗をタップするとGoogleマップが開きます。
+        タップすると現在地から各店舗までのGoogleマップナビが開きます。
       </p>
 
       <div class="convenience-row">
-        <!-- 左：5号線 -->
-        <a href="https://www.google.com/maps/search/?api=1&query=セブンイレブン+北海道森町+国道5号" target="_blank" rel="noopener noreferrer" class="convenience-btn">
+        <!-- 左：5号線（セブンイレブン 渡島森店） -->
+        <a href="https://www.google.com/maps/dir/?api=1&destination=セブンイレブン+渡島森店+北海道森町&dir_action=navigate" target="_blank" rel="noopener noreferrer" class="convenience-btn">
           <div class="convenience-icon-wrap" aria-hidden="true">
-            <!-- シンプルなコンビニ店舗アイコン -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 9l2-5h14l2 5"></path>
-              <path d="M4 9h16v11H4z"></path>
-              <path d="M9 20v-6h6v6"></path>
+            <!-- セブンイレブン風ロゴマーク（3本ストライプ + 7） -->
+            <svg width="56" height="44" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="3" width="60" height="4.5" rx="2" fill="#e65100"/>
+              <rect x="2" y="10" width="60" height="4.5" rx="2" fill="#fff"/>
+              <rect x="2" y="10" width="60" height="4.5" rx="2" stroke="#008060" stroke-width="1"/>
+              <rect x="2" y="17" width="60" height="4.5" rx="2" fill="#008060"/>
+              <path d="M21 25H44L29 45H22.5L36.5 29.5H21V25Z" fill="#e65100"/>
+              <path d="M21 25H44L41.5 28H21V25Z" fill="#008060"/>
             </svg>
-            <!-- 5号線（道路・ルート）バッジアイコン -->
-            <span class="convenience-badge-icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 5号線（道路・ルート）アイコン -->
+            <span class="convenience-sub-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 19L10 5"></path>
                 <path d="M14 19L20 5"></path>
                 <path d="M12 7v2"></path>
@@ -1149,23 +1155,26 @@
               </svg>
             </span>
           </div>
-          <div class="convenience-store-name">セブンイレブン</div>
+          <div class="convenience-store-name">セブンイレブン<br>渡島森店</div>
           <div class="convenience-spot-label">5号線</div>
-          <div class="convenience-map-hint">Googleマップへ</div>
+          <div class="convenience-map-hint"><i class="fa-solid fa-diamond-turn-right"></i> 現在地からナビ</div>
         </a>
 
-        <!-- 右：森駅前 -->
-        <a href="https://www.google.com/maps/search/?api=1&query=セブンイレブン+森駅前+北海道森町" target="_blank" rel="noopener noreferrer" class="convenience-btn">
+        <!-- 右：森駅前（セブンイレブン 渡島森本町店） -->
+        <a href="https://www.google.com/maps/dir/?api=1&destination=セブンイレブン+渡島森本町店+北海道森町&dir_action=navigate" target="_blank" rel="noopener noreferrer" class="convenience-btn">
           <div class="convenience-icon-wrap" aria-hidden="true">
-            <!-- シンプルなコンビニ店舗アイコン -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 9l2-5h14l2 5"></path>
-              <path d="M4 9h16v11H4z"></path>
-              <path d="M9 20v-6h6v6"></path>
+            <!-- セブンイレブン風ロゴマーク（3本ストライプ + 7） -->
+            <svg width="56" height="44" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="3" width="60" height="4.5" rx="2" fill="#e65100"/>
+              <rect x="2" y="10" width="60" height="4.5" rx="2" fill="#fff"/>
+              <rect x="2" y="10" width="60" height="4.5" rx="2" stroke="#008060" stroke-width="1"/>
+              <rect x="2" y="17" width="60" height="4.5" rx="2" fill="#008060"/>
+              <path d="M21 25H44L29 45H22.5L36.5 29.5H21V25Z" fill="#e65100"/>
+              <path d="M21 25H44L41.5 28H21V25Z" fill="#008060"/>
             </svg>
-            <!-- 森駅前（電車・駅）バッジアイコン -->
-            <span class="convenience-badge-icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 森駅前（電車・駅）アイコン -->
+            <span class="convenience-sub-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="6" y="3" width="12" height="13" rx="2"></rect>
                 <path d="M6 11h12"></path>
                 <circle cx="9.5" cy="14" r="1"></circle>
@@ -1175,9 +1184,9 @@
               </svg>
             </span>
           </div>
-          <div class="convenience-store-name">セブンイレブン</div>
+          <div class="convenience-store-name">セブンイレブン<br>渡島森本町店</div>
           <div class="convenience-spot-label">森駅前</div>
-          <div class="convenience-map-hint">Googleマップへ</div>
+          <div class="convenience-map-hint"><i class="fa-solid fa-diamond-turn-right"></i> 現在地からナビ</div>
         </a>
       </div>
 
